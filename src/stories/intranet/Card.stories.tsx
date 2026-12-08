@@ -10,7 +10,7 @@ import {
 } from "@/utils/intranetCard";
 
 const meta: Meta<IntranetCardProps> = {
-  title: "Intranet/Card",
+  title: "Intranet/UI/Card",
   component: IntranetCard,
   tags: ["autodocs"],
   parameters: {

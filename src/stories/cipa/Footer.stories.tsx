@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { CipaFooter, type CipaFooterProps } from "@/components/cipa";
 
 const meta: Meta<CipaFooterProps> = {
-  title: "CIPA/Footer",
+  title: "CIPA/Layout/Footer",
   component: CipaFooter,
   tags: ["autodocs"],
   parameters: {

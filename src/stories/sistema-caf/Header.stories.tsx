@@ -9,7 +9,7 @@ export interface HeaderStoryProps extends CafHeaderProps {
 }
 
 const meta: Meta<HeaderStoryProps> = {
-  title: "Sistema-CAF/Header",
+  title: "Sistema-CAF/Layout/Header",
   component: CafHeader,
   tags: ["autodocs"],
   parameters: {

@@ -8,14 +8,14 @@ import {
 } from "@/components/cipa";
 
 const meta: Meta<CipaPageHeaderProps> = {
-  title: "CIPA/PageHeader",
+  title: "CIPA/Layout/PageHeader",
   component: CipaPageHeader,
   tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
         component:
-          "Cabeçalho padrão das subpáginas da **CIPA SMUL** (`Equipe`, `Fale Conosco`, `Informações`, `Parcerias`, `Vídeos`), combinando o link `CipaPreviousPage`, badge institucional, título, descrição e área opcional de ações.",
+          "Cabeçalho padrão das subpáginas da **CIPA SMUL** (`Equipe`, `Fale Conosco`, `Informações`, `Parcerias`, `Vídeos`), combinando o link `CipaBackLink`, badge institucional, título, descrição e área opcional de ações.",
       },
     },
   },

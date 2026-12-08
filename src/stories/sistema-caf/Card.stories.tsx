@@ -8,7 +8,7 @@ export interface CafCardStoryProps extends Omit<CafCardProps, "icon"> {
 }
 
 const meta: Meta<CafCardStoryProps> = {
-  title: "Sistema-CAF/Card",
+  title: "Sistema-CAF/UI/Card",
   component: CafCard,
   tags: ["autodocs"],
   parameters: {

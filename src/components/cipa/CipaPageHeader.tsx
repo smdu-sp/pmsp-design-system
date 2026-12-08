@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cn } from "@/utils/cn";
-import { CipaPreviousPage } from "./CipaPreviousPage";
+import { CipaBackLink } from "./CipaBackLink";
 
 export interface CipaPageHeaderProps
   extends React.HTMLAttributes<HTMLDivElement> {
@@ -38,7 +38,7 @@ export function CipaPageHeader({
       {...props}
     >
       {!hideBackLink && (
-        <CipaPreviousPage
+        <CipaBackLink
           href={backHref}
           label={backLabel}
           onClick={onBackClick}

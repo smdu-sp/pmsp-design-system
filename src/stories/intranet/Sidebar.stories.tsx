@@ -6,7 +6,7 @@ import { INTRANET_DEFAULT_SIDEBAR_ITEMS } from "@/utils/intranetSidebar";
 import { IntranetHeader } from "@/components/IntranetHeader";
 
 const meta: Meta<IntranetSidebarProps> = {
-  title: "Intranet/Sidebar",
+  title: "Intranet/Layout/Sidebar",
   component: IntranetSidebar,
   tags: ["autodocs"],
   parameters: {

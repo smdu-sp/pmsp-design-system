@@ -9,7 +9,7 @@ export interface ButtonStoryProps extends Omit<ButtonProps, "leftIcon" | "rightI
 }
 
 const meta: Meta<ButtonStoryProps> = {
-  title: "Sistema-CAF/Button",
+  title: "Sistema-CAF/UI/Button",
   component: Button,
   tags: ["autodocs"],
   argTypes: {

@@ -4,7 +4,7 @@ import { IntranetEventCard, type IntranetEventCardProps } from "@/components/Int
 import { INTRANET_SAMPLE_EVENT, INTRANET_SAMPLE_EVENTS_LIST } from "@/utils/intranetEventCard";
 
 const meta: Meta<IntranetEventCardProps> = {
-  title: "Intranet/EventCard",
+  title: "Intranet/Feed/EventCard",
   component: IntranetEventCard,
   tags: ["autodocs"],
   parameters: {

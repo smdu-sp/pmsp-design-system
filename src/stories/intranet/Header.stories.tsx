@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { IntranetHeader, type IntranetHeaderProps, INTRANET_DEFAULT_NOTIFICATIONS, INTRANET_THEME_OPTIONS, INTRANET_DEFAULT_USER } from "@/components/IntranetHeader";
 
 const meta: Meta<IntranetHeaderProps> = {
-  title: "Intranet/Header",
+  title: "Intranet/Layout/Header",
   component: IntranetHeader,
   tags: ["autodocs"],
   parameters: {

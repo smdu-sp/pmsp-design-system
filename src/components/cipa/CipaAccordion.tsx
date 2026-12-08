@@ -6,26 +6,26 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/utils/cn";
 import type { CipaFaqItem } from "@/utils/cipa/types";
 
-export interface CipaFaqAccordionProps
+export interface CipaAccordionProps
   extends React.HTMLAttributes<HTMLDivElement> {
   items: CipaFaqItem[];
   defaultOpenId?: number | string | null;
 }
 
-export function CipaFaqAccordion({
+export function CipaAccordion({
   items,
   defaultOpenId,
   className,
   ...props
-}: CipaFaqAccordionProps) {
-  const [openFaqId, setOpenFaqId] = React.useState<number | string | null>(
+}: CipaAccordionProps) {
+  const [openId, setOpenId] = React.useState<number | string | null>(
     defaultOpenId !== undefined ? defaultOpenId : (items[0]?.id ?? null),
   );
 
   return (
     <div className={cn("flex flex-col gap-2.5", className)} {...props}>
       {items.map((item) => {
-        const isOpen = openFaqId === item.id;
+        const isOpen = openId === item.id;
         return (
           <div
             key={item.id}
@@ -33,9 +33,9 @@ export function CipaFaqAccordion({
           >
             <button
               type="button"
-              onClick={() => setOpenFaqId(isOpen ? null : item.id)}
+              onClick={() => setOpenId(isOpen ? null : item.id)}
               aria-expanded={isOpen}
-              aria-controls={`faq-panel-${item.id}`}
+              aria-controls={`cipa-accordion-panel-${item.id}`}
               className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-gray-900 hover:bg-gray-50/80 transition-colors cursor-pointer"
             >
               <span>{item.question}</span>
@@ -49,7 +49,7 @@ export function CipaFaqAccordion({
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
-                  id={`faq-panel-${item.id}`}
+                  id={`cipa-accordion-panel-${item.id}`}
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}

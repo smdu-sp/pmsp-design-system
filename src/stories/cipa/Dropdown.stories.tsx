@@ -11,7 +11,7 @@ export interface DropdownStoryProps extends Omit<DropdownProps, "leftIcon" | "ri
 }
 
 const meta: Meta<DropdownStoryProps> = {
-  title: "CIPA/Dropdown",
+  title: "CIPA/UI/Dropdown",
   component: Dropdown,
   tags: ["autodocs"],
   parameters: {

@@ -10,7 +10,7 @@ import {
 } from "@/components/cipa";
 
 const meta: Meta<CipaCampaignUploadModalProps> = {
-  title: "CIPA/CampaignUploadModal",
+  title: "CIPA/Campanhas/CampaignUploadModal",
   component: CipaCampaignUploadModal,
   tags: ["autodocs"],
   parameters: {

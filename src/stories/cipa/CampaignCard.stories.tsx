@@ -2,30 +2,30 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Toaster } from "sonner";
 import {
-  CipaCampaignLightboxModal,
-  CipaCampaignTimelineCard,
+  CipaCampaignCard,
+  CipaCampaignLightbox,
   CipaMotionProvider,
-  type CipaCampaignTimelineCardProps,
+  type CipaCampaignCardProps,
 } from "@/components/cipa";
 import { CIPA_SAMPLE_CAMPAIGNS } from "@/utils/cipa/mockData";
 import type { CampaignItem } from "@/utils/cipa/types";
 
-const meta: Meta<CipaCampaignTimelineCardProps> = {
-  title: "CIPA/CampaignTimelineCard",
-  component: CipaCampaignTimelineCard,
+const meta: Meta<CipaCampaignCardProps> = {
+  title: "CIPA/Campanhas/CampaignCard",
+  component: CipaCampaignCard,
   tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
         component:
-          "Cartão da linha do tempo de campanhas da **CIPA SMUL** com arte responsiva (`16:9` desktop / `9:16` mobile), contador de cartazes, overlay de zoom no hover e integração com o `CipaCampaignLightboxModal`.",
+          "Cartão da linha do tempo de campanhas da **CIPA SMUL** com arte responsiva (`16:9` desktop / `9:16` mobile), contador de cartazes, overlay de zoom no hover e integração com o `CipaCampaignLightbox`.",
       },
     },
   },
 };
 
 export default meta;
-type Story = StoryObj<CipaCampaignTimelineCardProps>;
+type Story = StoryObj<CipaCampaignCardProps>;
 
 export const TimelineInteractive: Story = {
   render: () => {
@@ -42,7 +42,7 @@ export const TimelineInteractive: Story = {
           />
           <ol className="flex flex-col gap-10">
             {CIPA_SAMPLE_CAMPAIGNS.map((campaign, index) => (
-              <CipaCampaignTimelineCard
+              <CipaCampaignCard
                 key={campaign.id}
                 campaign={campaign}
                 index={index}
@@ -52,7 +52,7 @@ export const TimelineInteractive: Story = {
           </ol>
         </section>
 
-        <CipaCampaignLightboxModal
+        <CipaCampaignLightbox
           campaign={activeCampaign}
           onClose={() => setActiveCampaign(null)}
         />

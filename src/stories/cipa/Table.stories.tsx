@@ -6,7 +6,7 @@ import { Table, type TableProps, type TableColumn, TableHeader, TableBody, Table
 const CIPA_HEADERS = ["Tema", "Descrição", "Acesso"];
 
 const meta: Meta<TableProps> = {
-  title: "CIPA/Table",
+  title: "CIPA/UI/Table",
   component: Table,
   tags: ["autodocs"],
   args: {

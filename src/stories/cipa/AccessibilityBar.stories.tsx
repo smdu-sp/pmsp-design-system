@@ -6,7 +6,7 @@ import {
 } from "@/components/cipa";
 
 const meta: Meta<CipaAccessibilityBarProps> = {
-  title: "CIPA/AccessibilityBar",
+  title: "CIPA/Layout/AccessibilityBar",
   component: CipaAccessibilityBar,
   tags: ["autodocs"],
   parameters: {

@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Monitor, Smartphone } from "lucide-react";
 import { formatDatePreview } from "@/utils/cipa/dateUtils";
 import type { UploadedCampaignSlide } from "@/utils/cipa/types";
 
-export interface CipaCampaignUploadPreviewProps {
+export interface CipaCampaignPreviewProps {
   title: string;
   tag: string;
   date: string;
@@ -16,7 +16,7 @@ export interface CipaCampaignUploadPreviewProps {
   onSelectSlide: (index: number) => void;
 }
 
-export function CipaCampaignUploadPreview({
+export function CipaCampaignPreview({
   title,
   tag,
   date,
@@ -24,7 +24,7 @@ export function CipaCampaignUploadPreview({
   slides,
   previewSlideIndex,
   onSelectSlide,
-}: CipaCampaignUploadPreviewProps) {
+}: CipaCampaignPreviewProps) {
   const [previewDevice, setPreviewDevice] = React.useState<
     "desktop" | "mobile"
   >("desktop");

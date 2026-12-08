@@ -1,11 +1,11 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Toaster, toast } from "sonner";
-import { CipaBannerAlert, type CipaBannerAlertProps } from "@/components/cipa";
+import { CipaAlertBanner, type CipaAlertBannerProps } from "@/components/cipa";
 
-const meta: Meta<CipaBannerAlertProps> = {
-  title: "CIPA/BannerAlert",
-  component: CipaBannerAlert,
+const meta: Meta<CipaAlertBannerProps> = {
+  title: "CIPA/Layout/AlertBanner",
+  component: CipaAlertBanner,
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
@@ -24,7 +24,7 @@ const meta: Meta<CipaBannerAlertProps> = {
   render: (args) => (
     <>
       <Toaster richColors position="bottom-right" />
-      <CipaBannerAlert
+      <CipaAlertBanner
         {...args}
         onButtonClick={() =>
           toast.info("Redirecionando para o Canal de Acolhimento da CIPA SMUL.")
@@ -35,7 +35,7 @@ const meta: Meta<CipaBannerAlertProps> = {
 };
 
 export default meta;
-type Story = StoryObj<CipaBannerAlertProps>;
+type Story = StoryObj<CipaAlertBannerProps>;
 
 export const Default: Story = {};
 

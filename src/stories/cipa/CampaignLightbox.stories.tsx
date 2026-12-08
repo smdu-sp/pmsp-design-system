@@ -4,29 +4,29 @@ import { Toaster } from "sonner";
 import { Eye } from "lucide-react";
 import {
   CipaButton,
-  CipaCampaignLightboxModal,
+  CipaCampaignLightbox,
   CipaMotionProvider,
-  type CipaCampaignLightboxModalProps,
+  type CipaCampaignLightboxProps,
 } from "@/components/cipa";
 import { CIPA_SAMPLE_CAMPAIGNS } from "@/utils/cipa/mockData";
 import type { CampaignItem } from "@/utils/cipa/types";
 
-const meta: Meta<CipaCampaignLightboxModalProps> = {
-  title: "CIPA/CampaignLightboxModal",
-  component: CipaCampaignLightboxModal,
+const meta: Meta<CipaCampaignLightboxProps> = {
+  title: "CIPA/Campanhas/CampaignLightbox",
+  component: CipaCampaignLightbox,
   tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
         component:
-          "Modal Lightbox de campanhas da **CIPA SMUL** com animações via `framer-motion`, notificações via `sonner`, carrossel arrastável (touch/mouse swipe), navegação por teclado (`ArrowLeft`, `ArrowRight`, `Escape`), focus trap, compartilhamento de link e download do cartaz.",
+          "Lightbox de campanhas da **CIPA SMUL** com animações via `framer-motion`, notificações via `sonner`, carrossel arrastável (touch/mouse swipe), navegação por teclado (`ArrowLeft`, `ArrowRight`, `Escape`), focus trap, compartilhamento de link e download do cartaz.",
       },
     },
   },
 };
 
 export default meta;
-type Story = StoryObj<CipaCampaignLightboxModalProps>;
+type Story = StoryObj<CipaCampaignLightboxProps>;
 
 export const Interactive: Story = {
   render: () => {
@@ -46,7 +46,7 @@ export const Interactive: Story = {
           ))}
         </div>
 
-        <CipaCampaignLightboxModal
+        <CipaCampaignLightbox
           campaign={campaign}
           onClose={() => setCampaign(null)}
         />

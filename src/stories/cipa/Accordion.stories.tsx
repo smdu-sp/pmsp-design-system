@@ -1,21 +1,21 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import {
-  CipaFaqAccordion,
+  CipaAccordion,
   CipaMotionProvider,
-  type CipaFaqAccordionProps,
+  type CipaAccordionProps,
 } from "@/components/cipa";
 import { CIPA_SAMPLE_FAQ } from "@/utils/cipa/mockData";
 
-const meta: Meta<CipaFaqAccordionProps> = {
-  title: "CIPA/FaqAccordion",
-  component: CipaFaqAccordion,
+const meta: Meta<CipaAccordionProps> = {
+  title: "CIPA/UI/Accordion",
+  component: CipaAccordion,
   tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
         component:
-          "Acordeão animado (`framer-motion`) de Perguntas Frequentes (FAQ) da página de Informações da **CIPA SMUL**, com atributos `aria-expanded` e `aria-controls` e suporte a `prefers-reduced-motion`.",
+          "Acordeão animado (`framer-motion`) utilizado para Perguntas Frequentes (FAQ) e listas expansíveis da **CIPA SMUL**, com atributos `aria-expanded` e `aria-controls` e suporte a `prefers-reduced-motion`.",
       },
     },
   },
@@ -34,7 +34,7 @@ const meta: Meta<CipaFaqAccordionProps> = {
 };
 
 export default meta;
-type Story = StoryObj<CipaFaqAccordionProps>;
+type Story = StoryObj<CipaAccordionProps>;
 
 export const Default: Story = {};
 

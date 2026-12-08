@@ -10,7 +10,7 @@ export interface ButtonStoryProps extends Omit<ButtonProps, "leftIcon" | "rightI
 }
 
 const meta: Meta<ButtonStoryProps> = {
-  title: "Intranet/Button",
+  title: "Intranet/UI/Button",
   component: Button,
   tags: ["autodocs"],
   args: {

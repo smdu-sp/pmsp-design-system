@@ -3,19 +3,19 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/utils/cn";
 
-export interface CipaPreviousPageProps {
+export interface CipaBackLinkProps {
   href?: string;
   label?: string;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
   className?: string;
 }
 
-export function CipaPreviousPage({
+export function CipaBackLink({
   href = "/cipa",
   label = "Voltar para o início",
   onClick,
   className,
-}: CipaPreviousPageProps) {
+}: CipaBackLinkProps) {
   return (
     <Link
       href={href}

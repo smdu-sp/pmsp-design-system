@@ -4,7 +4,7 @@ import { IntranetPost, type IntranetPostProps } from "@/components/IntranetPost"
 import { INTRANET_SAMPLE_POST, INTRANET_DEFAULT_CURRENT_USER, INTRANET_DEFAULT_POST_COMMENTS } from "@/utils/intranetPost";
 
 const meta: Meta<IntranetPostProps> = {
-  title: "Intranet/Post",
+  title: "Intranet/Feed/Post",
   component: IntranetPost,
   tags: ["autodocs"],
   parameters: {

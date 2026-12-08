@@ -20,15 +20,12 @@ export {
   type CipaAccessibilityBarProps,
 } from "./CipaAccessibilityBar";
 export {
-  CipaBannerAlert,
-  type CipaBannerAlertProps,
-} from "./CipaBannerAlert";
+  CipaAlertBanner,
+  type CipaAlertBannerProps,
+} from "./CipaAlertBanner";
 export { CipaHeader, type CipaHeaderProps } from "./CipaHeader";
 export { CipaFooter, type CipaFooterProps } from "./CipaFooter";
-export {
-  CipaPreviousPage,
-  type CipaPreviousPageProps,
-} from "./CipaPreviousPage";
+export { CipaBackLink, type CipaBackLinkProps } from "./CipaBackLink";
 export { CipaPageHeader, type CipaPageHeaderProps } from "./CipaPageHeader";
 export { CipaVideoCard, type CipaVideoCardProps } from "./CipaVideoCard";
 export {
@@ -37,34 +34,34 @@ export {
   type CipaCardVariant,
 } from "./CipaCard";
 export {
-  CipaFaqAccordion,
-  type CipaFaqAccordionProps,
-} from "./CipaFaqAccordion";
+  CipaAccordion,
+  type CipaAccordionProps,
+} from "./CipaAccordion";
 export {
   CipaTempCampaignsProvider,
   useCipaTempCampaigns,
   type CipaTempCampaignsContextValue,
 } from "./CipaTempCampaignsProvider";
 export {
-  CipaResponsiveCampaignArt,
-  type CipaResponsiveCampaignArtProps,
-} from "./CipaResponsiveCampaignArt";
+  CipaCampaignArt,
+  type CipaCampaignArtProps,
+} from "./CipaCampaignArt";
 export {
-  CipaCampaignTimelineCard,
-  type CipaCampaignTimelineCardProps,
-} from "./CipaCampaignTimelineCard";
+  CipaCampaignCard,
+  type CipaCampaignCardProps,
+} from "./CipaCampaignCard";
 export {
-  CipaCampaignLightboxModal,
-  type CipaCampaignLightboxModalProps,
-} from "./CipaCampaignLightboxModal";
+  CipaCampaignLightbox,
+  type CipaCampaignLightboxProps,
+} from "./CipaCampaignLightbox";
 export {
   CipaCampaignSlideItem,
   type CipaCampaignSlideItemProps,
 } from "./CipaCampaignSlideItem";
 export {
-  CipaCampaignUploadPreview,
-  type CipaCampaignUploadPreviewProps,
-} from "./CipaCampaignUploadPreview";
+  CipaCampaignPreview,
+  type CipaCampaignPreviewProps,
+} from "./CipaCampaignPreview";
 export {
   CipaCampaignUploadModal,
   type CipaCampaignUploadModalProps,

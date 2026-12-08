@@ -4,7 +4,7 @@ import * as React from "react";
 import { ImageIcon } from "lucide-react";
 import type { CampaignSlide } from "@/utils/cipa/types";
 
-export interface CipaResponsiveCampaignArtProps {
+export interface CipaCampaignArtProps {
   slide: CampaignSlide;
   campaignTitle: string;
   dateBadge: string;
@@ -17,12 +17,12 @@ export interface CipaResponsiveCampaignArtProps {
  * - Desktop (>= 768px): 16:9
  * Usa `object-contain` com fundo suavemente desfocado para preservar 100% da leitura dos cartazes.
  */
-export function CipaResponsiveCampaignArt({
+export function CipaCampaignArt({
   slide,
   campaignTitle,
   dateBadge,
   inModal = false,
-}: CipaResponsiveCampaignArtProps) {
+}: CipaCampaignArtProps) {
   const [desktopError, setDesktopError] = React.useState(false);
   const [mobileError, setMobileError] = React.useState(false);
 

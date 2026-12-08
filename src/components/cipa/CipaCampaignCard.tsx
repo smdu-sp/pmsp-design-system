@@ -4,19 +4,19 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { Calendar, Images, ZoomIn } from "lucide-react";
 import type { CampaignItem } from "@/utils/cipa/types";
-import { CipaResponsiveCampaignArt } from "./CipaResponsiveCampaignArt";
+import { CipaCampaignArt } from "./CipaCampaignArt";
 
-export interface CipaCampaignTimelineCardProps {
+export interface CipaCampaignCardProps {
   campaign: CampaignItem;
   index: number;
   onOpen: (campaign: CampaignItem) => void;
 }
 
-export function CipaCampaignTimelineCard({
+export function CipaCampaignCard({
   campaign,
   index,
   onOpen,
-}: CipaCampaignTimelineCardProps) {
+}: CipaCampaignCardProps) {
   const isLeft = index % 2 === 0;
   const coverSlide = campaign.images[0];
 
@@ -48,7 +48,7 @@ export function CipaCampaignTimelineCard({
         >
           {coverSlide && (
             <div className="relative w-full overflow-hidden rounded-xl">
-              <CipaResponsiveCampaignArt
+              <CipaCampaignArt
                 slide={coverSlide}
                 campaignTitle={campaign.title}
                 dateBadge={campaign.dateFormatted}

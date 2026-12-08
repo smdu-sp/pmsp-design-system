@@ -5,7 +5,7 @@ import { CipaCard, type CipaCardProps } from "@/components/cipa";
 import { CIPA_OFFICIAL_EMAIL } from "@/utils/cipa/constants";
 
 const meta: Meta<CipaCardProps> = {
-  title: "CIPA/Card",
+  title: "CIPA/UI/Card",
   component: CipaCard,
   tags: ["autodocs"],
   parameters: {

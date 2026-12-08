@@ -4,7 +4,7 @@ import { ArrowRight, RotateCcw, Upload } from "lucide-react";
 import { CipaButton, type CipaButtonProps } from "@/components/cipa";
 
 const meta: Meta<CipaButtonProps> = {
-  title: "CIPA/Button",
+  title: "CIPA/UI/Button",
   component: CipaButton,
   tags: ["autodocs"],
   parameters: {

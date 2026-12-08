@@ -4,7 +4,7 @@ import { Toaster, toast } from "sonner";
 import { CipaVideoCard, type CipaVideoCardProps } from "@/components/cipa";
 
 const meta: Meta<CipaVideoCardProps> = {
-  title: "CIPA/VideoCard",
+  title: "CIPA/UI/VideoCard",
   component: CipaVideoCard,
   tags: ["autodocs"],
   parameters: {

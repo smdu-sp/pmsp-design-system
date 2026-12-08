@@ -12,17 +12,17 @@ import {
 } from "lucide-react";
 import type { CampaignItem } from "@/utils/cipa/types";
 import { useModalAccessibility } from "@/utils/cipa/useModalAccessibility";
-import { CipaResponsiveCampaignArt } from "./CipaResponsiveCampaignArt";
+import { CipaCampaignArt } from "./CipaCampaignArt";
 
-export interface CipaCampaignLightboxModalProps {
+export interface CipaCampaignLightboxProps {
   campaign: CampaignItem | null;
   onClose: () => void;
 }
 
-export function CipaCampaignLightboxModal({
+export function CipaCampaignLightbox({
   campaign,
   onClose,
-}: CipaCampaignLightboxModalProps) {
+}: CipaCampaignLightboxProps) {
   const [currentSlide, setCurrentSlide] = React.useState(0);
   const [dragOffsetX, setDragOffsetX] = React.useState(0);
   const [isDragging, setIsDragging] = React.useState(false);
@@ -332,7 +332,7 @@ export function CipaCampaignLightboxModal({
                       aria-hidden={idx !== currentSlide}
                       className="w-full h-full shrink-0 flex items-center justify-center px-3 sm:px-14 py-4"
                     >
-                      <CipaResponsiveCampaignArt
+                      <CipaCampaignArt
                         slide={slide}
                         campaignTitle={campaign.title}
                         dateBadge={campaign.dateFormatted}

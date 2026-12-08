@@ -4,7 +4,7 @@ import { CipaHeader, type CipaHeaderProps } from "@/components/cipa";
 import { CIPA_DEFAULT_NAV_ITEMS } from "@/utils/cipa/constants";
 
 const meta: Meta<CipaHeaderProps> = {
-  title: "CIPA/Header",
+  title: "CIPA/Layout/Header",
   component: CipaHeader,
   tags: ["autodocs"],
   parameters: {

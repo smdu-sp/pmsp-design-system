@@ -5,7 +5,7 @@ import { ArrowRight, TriangleAlert } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { CipaButton } from "./CipaButton";
 
-export interface CipaBannerAlertProps
+export interface CipaAlertBannerProps
   extends React.HTMLAttributes<HTMLDivElement> {
   message?: string;
   buttonTitle?: string;
@@ -13,14 +13,14 @@ export interface CipaBannerAlertProps
   onButtonClick?: () => void;
 }
 
-export function CipaBannerAlert({
+export function CipaAlertBanner({
   message = "Sofreu ou presenciou assédio moral ou sexual? Você não está sozinho(a).",
   buttonTitle = "Canal de denúncia e Acolhimento",
   href = "/cipa/fale-conosco#acolhimento",
   onButtonClick,
   className,
   ...props
-}: CipaBannerAlertProps) {
+}: CipaAlertBannerProps) {
   const handleClick = () => {
     if (onButtonClick) {
       onButtonClick();

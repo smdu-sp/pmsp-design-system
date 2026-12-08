@@ -27,7 +27,7 @@ import type {
   UploadedCampaignSlide,
 } from "@/utils/cipa/types";
 import { CipaCampaignSlideItem } from "./CipaCampaignSlideItem";
-import { CipaCampaignUploadPreview } from "./CipaCampaignUploadPreview";
+import { CipaCampaignPreview } from "./CipaCampaignPreview";
 
 export interface CipaCampaignUploadModalProps {
   isOpen: boolean;
@@ -654,7 +654,7 @@ export function CipaCampaignUploadModal({
                   </div>
                 )}
 
-                <CipaCampaignUploadPreview
+                <CipaCampaignPreview
                   title={title}
                   tag={tag}
                   date={date}
