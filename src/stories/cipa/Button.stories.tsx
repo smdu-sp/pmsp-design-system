@@ -1,113 +1,83 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Button, type ButtonProps } from "@/components/Button";
-import { STORY_ICONS, STORY_ICON_NAMES, type StoryIconName } from "../iconGallery";
+import { ArrowRight, RotateCcw, Upload } from "lucide-react";
+import { CipaButton, type CipaButtonProps } from "@/components/cipa";
 
-export interface ButtonStoryProps extends Omit<ButtonProps, "leftIcon" | "rightIcon"> {
-  selectedIconLeft?: StoryIconName;
-  selectedIconRight?: StoryIconName;
-}
-
-const meta: Meta<ButtonStoryProps> = {
+const meta: Meta<CipaButtonProps> = {
   title: "CIPA/Button",
-  component: Button,
+  component: CipaButton,
   tags: ["autodocs"],
-  argTypes: {
-    size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
-      description: "Dimensão e preenchimento do botão",
-    },
-    rounded: {
-      control: "select",
-      options: ["none", "sm", "md", "lg", "full"],
-      description: "Variante predefinida de arredondamento",
-    },
-    backgroundColor: {
-      control: "color",
-      description: "Cor de fundo em hexadecimal (#...) ou variável CSS (var(--...))",
-    },
-    textColor: {
-      control: "color",
-      description: "Cor do texto em hexadecimal (#...) ou variável CSS (var(--...))",
-    },
-    borderRadius: {
-      control: "text",
-      description: "Raio de borda personalizado (ex: 8px, 1rem, 9999px)",
-    },
-    iconLeft: {
-      control: "boolean",
-      description: "Ativar exibição do ícone à esquerda",
-    },
-    selectedIconLeft: {
-      control: "select",
-      options: STORY_ICON_NAMES,
-      description: "Selecione o ícone à esquerda (exibido apenas quando iconLeft estiver ativo)",
-      if: { arg: "iconLeft", truthy: true },
-    },
-    iconRight: {
-      control: "boolean",
-      description: "Ativar exibição do ícone à direita",
-    },
-    selectedIconRight: {
-      control: "select",
-      options: STORY_ICON_NAMES,
-      description: "Selecione o ícone à direita (exibido apenas quando iconRight estiver ativo)",
-      if: { arg: "iconRight", truthy: true },
-    },
-    className: {
-      control: "text",
-      description: "Classes Tailwind complementares para edição personalizada",
-    },
-    children: {
-      control: "text",
-      description: "Texto ou conteúdo interno do botão",
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Botão em formato pílula (`rounded-full`) utilizado nas ações principais da **CIPA SMUL**, com foco acessível (`focus-visible:ring-cipa`) e suporte a ícones.",
+      },
     },
   },
-  render: ({ selectedIconLeft, selectedIconRight, ...args }) => {
-    const leftIcon = selectedIconLeft && STORY_ICONS[selectedIconLeft] ? STORY_ICONS[selectedIconLeft] : undefined;
-
-    const rightIcon = selectedIconRight && STORY_ICONS[selectedIconRight] ? STORY_ICONS[selectedIconRight] : undefined;
-
-    return <Button {...args} leftIcon={leftIcon} rightIcon={rightIcon} />;
+  argTypes: {
+    variant: {
+      control: "select",
+      options: ["primary", "secondary", "inverse", "outline"],
+      description: "Variante visual do botão CIPA",
+    },
+    title: {
+      control: "text",
+      description: "Texto exibido no botão",
+    },
+    disabled: {
+      control: "boolean",
+      description: "Desabilita a interação do botão",
+    },
+  },
+  args: {
+    title: "Ver Campanhas Anteriores",
+    variant: "primary",
+    disabled: false,
   },
 };
 
 export default meta;
-type Story = StoryObj<ButtonStoryProps>;
+type Story = StoryObj<CipaButtonProps>;
 
 export const Primary: Story = {
   args: {
-    size: "md",
-    iconLeft: true,
-    iconRight: false,
-    rounded: "full",
-    children: "Botão",
+    variant: "primary",
+    title: "Ver Campanhas Anteriores",
+    icon: <ArrowRight size={14} aria-hidden="true" />,
   },
 };
 
 export const Secondary: Story = {
   args: {
-    size: "md",
-    iconLeft: true,
-    selectedIconLeft: "FileText",
-    iconRight: false,
-    rounded: "full",
-    children: "Consultar Atas e Normas",
+    variant: "secondary",
+    title: "Restaurar cartaz padrão",
+    icon: <RotateCcw size={13} aria-hidden="true" />,
   },
 };
 
-export const CustomStyle: Story = {
+export const Inverse: Story = {
+  parameters: {
+    backgrounds: { default: "dark" },
+  },
+  decorators: [
+    (Story) => (
+      <div className="bg-cipa p-6 rounded-xl inline-flex">
+        <Story />
+      </div>
+    ),
+  ],
   args: {
-    size: "lg",
-    backgroundColor: "#d97706",
-    borderRadius: "9999px",
-    iconLeft: true,
-    selectedIconLeft: "AlertTriangle",
-    iconRight: true,
-    rounded: "full",
-    selectedIconRight: "ArrowRight",
-    className: "text-white shadow-lg shadow-amber-600/30 border border-amber-400/40 hover:brightness-110",
-    children: "Emitir Alerta de Incidente",
+    variant: "inverse",
+    title: "Canal de denúncia e Acolhimento",
+    icon: <ArrowRight size={14} aria-hidden="true" />,
+  },
+};
+
+export const Outline: Story = {
+  args: {
+    variant: "outline",
+    title: "Enviar novo cartaz",
+    leftIcon: <Upload size={14} aria-hidden="true" />,
   },
 };

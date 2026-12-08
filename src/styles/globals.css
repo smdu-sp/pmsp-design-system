@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cipa: #1f7a3d;
+  --color-cipa-hover: #196331;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
@@ -65,5 +70,269 @@
     outline: 2px solid Highlight !important;
     outline-offset: 2px !important;
   }
+}
+
+/* ============================================================================
+ * Estilos de Alto Contraste — Módulo CIPA SMUL
+ * ============================================================================ */
+.high-contrast,
+.high-contrast body,
+.high-contrast header,
+.high-contrast nav,
+.high-contrast main,
+.high-contrast section,
+.high-contrast footer,
+.high-contrast div,
+.high-contrast article,
+.high-contrast table,
+.high-contrast thead,
+.high-contrast tbody,
+.high-contrast tr,
+.high-contrast th,
+.high-contrast td {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #555555 !important;
+}
+
+.high-contrast p,
+.high-contrast span,
+.high-contrast h1,
+.high-contrast h2,
+.high-contrast h3,
+.high-contrast h4,
+.high-contrast li,
+.high-contrast td,
+.high-contrast th,
+.high-contrast label,
+.high-contrast strong {
+  color: #ffffff !important;
+}
+
+.high-contrast main svg,
+.high-contrast footer svg {
+  color: #ffcc00 !important;
+  stroke: #ffcc00 !important;
+}
+
+.high-contrast main span[class*="bg-"]:not(.campaign-zoom-pill) {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #ffcc00 !important;
+  border: 1px solid #ffcc00 !important;
+}
+
+.high-contrast main span[class*="bg-"]:not(.campaign-zoom-pill) svg {
+  color: #ffcc00 !important;
+  stroke: #ffcc00 !important;
+}
+
+.high-contrast main div[class*="rounded-full"]:not(.campaign-timeline-dot) {
+  border: 1px solid #ffcc00 !important;
+  color: #ffcc00 !important;
+}
+
+.high-contrast main button {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.high-contrast main button:hover {
+  border-color: #ffcc00 !important;
+}
+
+.high-contrast .banner-alert,
+.high-contrast div.banner-alert {
+  background-color: #ffcc00 !important;
+  color: #000000 !important;
+}
+
+.high-contrast .banner-alert *,
+.high-contrast .banner-alert p,
+.high-contrast .banner-alert span,
+.high-contrast .banner-alert svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+.high-contrast .banner-alert button {
+  background-color: #000000 !important;
+  color: #ffcc00 !important;
+  border: none !important;
+}
+
+.high-contrast .banner-alert button *,
+.high-contrast .banner-alert button svg {
+  color: #ffcc00 !important;
+  stroke: #ffcc00 !important;
+}
+
+.high-contrast header a {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.high-contrast header a:hover,
+.high-contrast a[class*="hover:bg-gray-100"]:hover {
+  color: #000000 !important;
+}
+
+.high-contrast header a[aria-current="page"],
+.high-contrast #cipa-mobile-menu a[aria-current="page"] {
+  background-color: #ffcc00 !important;
+  color: #000000 !important;
+  font-weight: bold !important;
+}
+
+.high-contrast .accessibility-bar {
+  background-color: #000000 !important;
+}
+
+.high-contrast .accessibility-bar span {
+  color: #ffffff !important;
+}
+
+.high-contrast .accessibility-bar button {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+}
+
+.high-contrast .accessibility-bar button *,
+.high-contrast .accessibility-bar button span,
+.high-contrast .accessibility-bar button strong,
+.high-contrast .accessibility-bar button svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+.high-contrast select,
+.high-contrast select option,
+.high-contrast input,
+.high-contrast textarea {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.high-contrast input::placeholder,
+.high-contrast textarea::placeholder {
+  color: #cccccc !important;
+}
+
+.high-contrast main a,
+.high-contrast footer a {
+  color: #ffcc00 !important;
+}
+
+.high-contrast main a[class*="bg-"] {
+  background-color: #ffcc00 !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border: 1px solid #ffcc00 !important;
+}
+
+.high-contrast main a[class*="bg-"] *,
+.high-contrast main a[class*="bg-"] svg {
+  background-color: transparent !important;
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+.high-contrast .accessibility-bar button[aria-pressed="true"],
+.high-contrast main button[aria-selected="true"],
+.high-contrast main button[aria-expanded="true"] {
+  background-color: #ffcc00 !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border-color: #ffcc00 !important;
+}
+
+.high-contrast .accessibility-bar button[aria-pressed="true"] *,
+.high-contrast main button[aria-selected="true"] *,
+.high-contrast main button[aria-expanded="true"] * {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #000000 !important;
+  stroke: #000000 !important;
+  border-color: #000000 !important;
+}
+
+.high-contrast div.campaign-timeline-line,
+.high-contrast div.campaign-timeline-dot {
+  background-color: #ffcc00 !important;
+}
+
+.high-contrast div.campaign-modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.78) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.high-contrast div.campaign-popup-box {
+  background-color: #000000 !important;
+  border: 2px solid #ffcc00 !important;
+}
+
+.high-contrast div.campaign-zoom-overlay {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+}
+
+.high-contrast div.cipa-home-poster-overlay {
+  top: auto !important;
+  background-color: #000000 !important;
+  border-top: 2px solid #ffcc00 !important;
+  padding: 0.5rem 0.75rem !important;
+}
+
+.high-contrast button.campaign-card-btn {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.high-contrast button.campaign-empty-cta,
+.high-contrast button.campaign-empty-cta span,
+.high-contrast span.campaign-zoom-pill {
+  background-color: #ffcc00 !important;
+  color: #000000 !important;
+}
+
+.high-contrast button.campaign-empty-cta,
+.high-contrast span.campaign-zoom-pill {
+  border: 1px solid #000000 !important;
+}
+
+.high-contrast button.campaign-empty-cta svg,
+.high-contrast span.campaign-zoom-pill svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+.high-contrast img.campaign-ambient-bg {
+  display: none !important;
+}
+
+.high-contrast .campaign-popup-box button:not(.campaign-carousel-dot) {
+  background-color: #ffcc00 !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+}
+
+.high-contrast .campaign-popup-box button:not(.campaign-carousel-dot) *,
+.high-contrast .campaign-popup-box button:not(.campaign-carousel-dot) svg {
+  background-color: transparent !important;
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+.high-contrast .campaign-popup-box button.campaign-carousel-dot {
+  background-color: #555555 !important;
+}
+
+.high-contrast .campaign-popup-box button.campaign-carousel-dot[aria-selected="true"] {
+  background-color: #ffcc00 !important;
 }
 

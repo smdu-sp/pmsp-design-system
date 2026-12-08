@@ -110,5 +110,6 @@ export {
 export { Tooltip, type TooltipProps } from "./Tooltip";
 export { AccessibilityBar, type AccessibilityBarProps } from "./AccessibilityBar";
 export { ToastProvider, useToast, type ToastOptions, type ToastVariant } from "./Toast";
+export * from "./cipa";
 
 
