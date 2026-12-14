@@ -2,8 +2,8 @@
   "name": "psmp-design-system",
   "version": "0.1.0",
   "private": true,
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -11,29 +11,54 @@
   ],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
     },
     "./core": {
-      "types": "./dist/core.d.ts",
-      "import": "./dist/core.js",
-      "require": "./dist/core.cjs"
+      "import": {
+        "types": "./dist/core.d.mts",
+        "default": "./dist/core.mjs"
+      },
+      "require": {
+        "types": "./dist/core.d.ts",
+        "default": "./dist/core.js"
+      }
     },
     "./cipa": {
-      "types": "./dist/cipa.d.ts",
-      "import": "./dist/cipa.js",
-      "require": "./dist/cipa.cjs"
+      "import": {
+        "types": "./dist/cipa.d.mts",
+        "default": "./dist/cipa.mjs"
+      },
+      "require": {
+        "types": "./dist/cipa.d.ts",
+        "default": "./dist/cipa.js"
+      }
     },
     "./intranet": {
-      "types": "./dist/intranet.d.ts",
-      "import": "./dist/intranet.js",
-      "require": "./dist/intranet.cjs"
+      "import": {
+        "types": "./dist/intranet.d.mts",
+        "default": "./dist/intranet.mjs"
+      },
+      "require": {
+        "types": "./dist/intranet.d.ts",
+        "default": "./dist/intranet.js"
+      }
     },
     "./sistema-caf": {
-      "types": "./dist/sistema-caf.d.ts",
-      "import": "./dist/sistema-caf.js",
-      "require": "./dist/sistema-caf.cjs"
+      "import": {
+        "types": "./dist/sistema-caf.d.mts",
+        "default": "./dist/sistema-caf.mjs"
+      },
+      "require": {
+        "types": "./dist/sistema-caf.d.ts",
+        "default": "./dist/sistema-caf.js"
+      }
     },
     "./styles": "./src/styles/globals.css"
   },
