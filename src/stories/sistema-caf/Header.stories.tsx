@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { CafHeader, type CafHeaderProps, CAF_DEFAULT_HEADER_ITEMS } from "@/components/CafHeader";
+import { CafHeader, type CafHeaderProps, CAF_DEFAULT_HEADER_ITEMS } from "@/components";
 import { FileText, Layers, CheckSquare, Building2, Bell } from "lucide-react";
 
 export interface HeaderStoryProps extends CafHeaderProps {

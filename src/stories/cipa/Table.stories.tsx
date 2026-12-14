@@ -1,7 +1,7 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { CIPA_DATA } from "@/components/mock-cipa-data";
-import { Table, type TableProps, type TableColumn, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/Table";
+import { CIPA_DATA } from "@/utils/cipa/mockCipaTableData";
+import { Table, type TableProps, type TableColumn, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components";
 
 const CIPA_HEADERS = ["Tema", "Descrição", "Acesso"];
 

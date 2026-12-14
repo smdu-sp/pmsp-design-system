@@ -5,7 +5,7 @@ import type { VariantProps } from "class-variance-authority";
 import { Image as ImageIcon, X, FileText, Pencil, Check, MessageCircle, Play, Plus } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { cardVariants, type CardVariant, type CardListType, resolveCardStyles, resolveCardLink, resolveCardAriaIds, useCardUpload } from "@/utils/card";
-import { IntranetCard, type IntranetCardAvatar, type IntranetCardTextItem } from "./IntranetCard";
+import { IntranetCard, type IntranetCardAvatar, type IntranetCardTextItem } from "../intranet/IntranetCard";
 
 export { cardVariants };
 export type { CardVariant, CardListType };

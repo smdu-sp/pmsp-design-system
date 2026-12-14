@@ -1,7 +1,7 @@
 import * as React from "react";
 import { LifeBuoy } from "lucide-react";
 import { cn } from "@/utils/cn";
-import { Button } from "@/components/Button";
+import { Button } from "../core/Button";
 import {
   type IntranetSidebarItem,
   INTRANET_DEFAULT_SIDEBAR_ITEMS,

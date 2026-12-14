@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { IntranetPost, type IntranetPostProps } from "@/components/IntranetPost";
+import { IntranetPost, type IntranetPostProps } from "@/components";
 import { INTRANET_SAMPLE_POST, INTRANET_DEFAULT_CURRENT_USER, INTRANET_DEFAULT_POST_COMMENTS } from "@/utils/intranetPost";
 
 const meta: Meta<IntranetPostProps> = {

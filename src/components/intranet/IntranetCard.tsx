@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Button } from "@/components/Button";
+import { Button } from "../core/Button";
 import type { ButtonVariant } from "@/utils/button";
 import { cn } from "@/utils/cn";
 import {

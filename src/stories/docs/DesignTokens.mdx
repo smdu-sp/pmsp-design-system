@@ -4,19 +4,66 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Design Tokens & Paleta Institucional
 
-Esta página documenta os tokens visuais e as cores adotadas pelo **PMSP Design System**, garantindo consistência visual entre secretarias e sistemas.
+Esta página documenta os tokens visuais definidos no bloco `@theme` em `src/styles/globals.css`, garantindo consistência visual entre todos os módulos do **PMSP Design System** (**Core**, **CIPA**, **Intranet** e **Sistema-CAF**).
 
 ---
 
-## 🎨 Cores Institucionais PMSP & SMUL
+## 🎨 Cores Institucionais PMSP, SMUL & CIPA
 
-| Token / Cor | Hexadecimal | Uso Recomendado |
-| :--- | :--- | :--- |
-| **Azul SMUL Oficial** | `#0b3299` | Cabeçalhos principais, botões primários da Intranet, marcas de destaque |
-| **Azul SMUL Hover** | `#082878` | Estado ativo/hover de botões e links primários |
-| **Azul Claro Destaque** | `#e8effe` | Fundos de seleção, tags ativas e alertas informativos leves |
-| **Preto Governamental** | `#0f172a` | Texto de alta ênfase (slate-900), botões primários padrão |
-| **Branco** | `#ffffff` | Fundo principal da página e de cartões |
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-6">
+  <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+    <div className="h-16 bg-smul" />
+    <div className="p-3 text-xs">
+      <div className="font-bold text-slate-900">Azul SMUL Oficial</div>
+      <div className="font-mono text-slate-500">bg-smul · #0b3299</div>
+    </div>
+  </div>
+  <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+    <div className="h-16 bg-smul-hover" />
+    <div className="p-3 text-xs">
+      <div className="font-bold text-slate-900">Azul SMUL Hover</div>
+      <div className="font-mono text-slate-500">bg-smul-hover · #082878</div>
+    </div>
+  </div>
+  <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+    <div className="h-16 bg-smul-soft" />
+    <div className="p-3 text-xs">
+      <div className="font-bold text-slate-900">Azul SMUL Suave</div>
+      <div className="font-mono text-slate-500">bg-smul-soft · #e8effe</div>
+    </div>
+  </div>
+  <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+    <div className="h-16 bg-cipa" />
+    <div className="p-3 text-xs">
+      <div className="font-bold text-slate-900">Verde CIPA Oficial</div>
+      <div className="font-mono text-slate-500">bg-cipa · #1f7a3d</div>
+    </div>
+  </div>
+  <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+    <div className="h-16 bg-cipa-hover" />
+    <div className="p-3 text-xs">
+      <div className="font-bold text-slate-900">Verde CIPA Hover</div>
+      <div className="font-mono text-slate-500">bg-cipa-hover · #196331</div>
+    </div>
+  </div>
+  <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+    <div className="h-16 bg-surface-muted border-b border-slate-200" />
+    <div className="p-3 text-xs">
+      <div className="font-bold text-slate-900">Superfície Neutra</div>
+      <div className="font-mono text-slate-500">bg-surface-muted · #f5f5f7</div>
+    </div>
+  </div>
+</div>
+
+| Token Tailwind v4 | Variável CSS | Hexadecimal | Uso Recomendado |
+| :--- | :--- | :--- | :--- |
+| `bg-smul` / `text-smul` | `--color-smul` | `#0b3299` | Cabeçalhos principais, botões primários da Intranet e Sistema-CAF |
+| `bg-smul-hover` | `--color-smul-hover` | `#082878` | Estado hover/ativo de botões e links institucionais |
+| `bg-smul-soft` | `--color-smul-soft` | `#e8effe` | Fundos de seleção, tags ativas e destaques leves |
+| `bg-cipa` / `text-cipa` | `--color-cipa` | `#1f7a3d` | Identidade principal da CIPA SMUL, pílulas ativas, banners e CTAs |
+| `bg-cipa-hover` | `--color-cipa-hover` | `#196331` | Estado hover de ações primárias da CIPA |
+| `bg-surface` | `--color-surface` | `#fbfbfd` | Fundo principal das páginas institucionais |
+| `bg-surface-muted` | `--color-surface-muted` | `#f5f5f7` | Caixas informativas e áreas de destaque secundário |
 
 ---
 
@@ -38,14 +85,14 @@ Utilizadas em `Alert`, `Badge`, ícones de tabela e estados de validação:
 * `rounded-sm` (2px): Badges compactos e tags de status em tabelas.
 * `rounded-md` (6px): Inputs, botões médios, caixas de diálogo simples.
 * `rounded-lg` (8px): Cards, containers, janelas de modal.
-* `rounded-xl` (12px): Modais institucionais e banners de destaque.
-* `rounded-full` (9999px): Avatares e botões circulares de ação.
+* `rounded-xl` / `rounded-2xl` (12px–16px): Modais institucionais, cards de campanhas e banners.
+* `rounded-full` (9999px): Avatares, pílulas de navegação e botões circulares/CIPA.
 
 ---
 
 ## 🌓 Modo Escuro & Alto Contraste
 
-Todos os tokens respondem automaticamente ao tema selecionado:
+Todos os tokens respondem automaticamente ao tema selecionado no Storybook ou via classe no `<html>`:
 * **Tema Claro:** `--background: #ffffff`, `--foreground: #0f172a`
-* **Tema Escuro:** `--background: #0b1120`, `--foreground: #f8fafc`
-* **Alto Contraste:** `--background: #000000`, `--foreground: #ffffff`, com anéis de foco amarelos/brancos forçados para máxima visibilidade.
+* **Tema Escuro (`.dark`):** `--background: #0b1120`, `--foreground: #f8fafc`
+* **Alto Contraste (`.high-contrast`):** Fundo `#000000`, texto `#ffffff`, ícones/destaques/pílulas ativas em `#ffcc00` com contraste máximo (e-MAG / WCAG AAA).

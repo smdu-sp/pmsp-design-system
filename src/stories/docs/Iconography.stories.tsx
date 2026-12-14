@@ -2,8 +2,8 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import * as LucideIcons from "lucide-react";
 import { Search, Check, Copy } from "lucide-react";
-import { Input } from "@/components/Input";
-import { Badge } from "@/components/Badge";
+import { Input } from "@/components";
+import { Badge } from "@/components";
 
 const meta: Meta = {
   title: "Docs/Iconografia",

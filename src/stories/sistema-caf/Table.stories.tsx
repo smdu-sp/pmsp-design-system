@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { CafTable, CafScoreBadge, type CafTableProps, CAF_TABLE_SAMPLE_DATA, CAF_TABLE_FULL_DATA, CAF_DEFAULT_COLUMNS, CAF_DEFAULT_PAGE_SIZE_OPTIONS } from "@/components/CafTable";
+import { CafTable, CafScoreBadge, type CafTableProps, CAF_TABLE_SAMPLE_DATA, CAF_TABLE_FULL_DATA, CAF_DEFAULT_COLUMNS, CAF_DEFAULT_PAGE_SIZE_OPTIONS } from "@/components";
 
 const meta: Meta<CafTableProps> = {
   title: "Sistema-CAF/UI/Table",

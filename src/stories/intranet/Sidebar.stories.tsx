@@ -1,9 +1,9 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Home, CalendarDays, Megaphone, Contact, Newspaper, User, LifeBuoy } from "lucide-react";
-import { IntranetSidebar, type IntranetSidebarProps } from "@/components/IntranetSidebar";
+import { IntranetSidebar, type IntranetSidebarProps } from "@/components";
 import { INTRANET_DEFAULT_SIDEBAR_ITEMS } from "@/utils/intranetSidebar";
-import { IntranetHeader } from "@/components/IntranetHeader";
+import { IntranetHeader } from "@/components";
 
 const meta: Meta<IntranetSidebarProps> = {
   title: "Intranet/Layout/Sidebar",

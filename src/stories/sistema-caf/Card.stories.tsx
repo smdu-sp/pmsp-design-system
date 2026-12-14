@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { CafCard, type CafCardProps, CAF_CARD_SAMPLE_ACTIONS } from "@/components/CafCard";
+import { CafCard, type CafCardProps, CAF_CARD_SAMPLE_ACTIONS } from "@/components";
 import { CARD_ICONS, CARD_ICON_NAMES, type CardIconName } from "../iconGallery";
 
 export interface CafCardStoryProps extends Omit<CafCardProps, "icon"> {

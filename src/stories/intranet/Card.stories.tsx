@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { IntranetCard, type IntranetCardProps } from "@/components/IntranetCard";
+import { IntranetCard, type IntranetCardProps } from "@/components";
 import {
   INTRANET_CARD_SAMPLE_BIRTHDAYS,
   INTRANET_CARD_SAMPLE_NOTICES,

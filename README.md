@@ -1,22 +1,21 @@
 # PMSP Design System
 
-Biblioteca de componentes unificada e reutilizável desenvolvida com **Next.js (Pages Router)**, **TypeScript**, **Tailwind CSS v4** e documentada com **Storybook** via `@storybook/nextjs-vite`.
+Biblioteca de componentes unificada e reutilizável da **Secretaria Municipal de Urbanismo e Licenciamento (SMUL) / Prefeitura de São Paulo**, desenvolvida com **React 19**, **Next.js 15**, **TypeScript**, **Tailwind CSS v4** e documentada com **Storybook 10** (`@storybook/nextjs-vite`).
 
-O projeto atende a diferentes ecossistemas institucionais com suporte nativo a variantes, polimorfismo e controle granular de temas (como **CIPA**, **Sistema-CAF** e **Intranet**).
+Atende os quatro ecossistemas institucionais: **Core**, **CIPA SMUL**, **Intranet SMUL** e **Sistema-CAF**.
 
 ---
 
 ## 🛠️ Stack Tecnológica
 
-- **Framework**: [Next.js](https://nextjs.org/) (Pages Router)
-- **Linguagem**: [TypeScript](https://www.typescriptlang.org/)
-- **Estilização**: [Tailwind CSS v4](https://tailwindcss.com/) com PostCSS (`@tailwindcss/postcss`)
-- **Documentação de Componentes**: [Storybook](https://storybook.js.org/) com `@storybook/nextjs-vite`
-- **Utilitários de UI e Primitivas**:
-  - `@radix-ui/react-slot` (Polimorfismo com `asChild`)
-  - `class-variance-authority` (Gerenciamento type-safe de variantes CVA)
-  - `clsx` + `tailwind-merge` (Mesclagem inteligente de classes CSS sem conflitos)
-  - `lucide-react` (Conjunto consistente de ícones)
+- **Core**: React 19, TypeScript 5, Next.js 15
+- **Estilização**: Tailwind CSS v4 (`@tailwindcss/postcss`) com tokens semânticos em `@theme`
+- **Documentação**: Storybook 10 (`@storybook/nextjs-vite`, `@storybook/addon-a11y`, `@storybook/addon-docs`, `@storybook/addon-themes`)
+- **UI, Animação & OCR**:
+  - `@radix-ui/react-slot`, `class-variance-authority`, `clsx`, `tailwind-merge`
+  - `lucide-react` (Iconografia)
+  - `framer-motion`, `sonner` e `tesseract.js` (módulo CIPA / Campanhas)
+- **Qualidade & Empacotamento**: ESLint, Vitest + Testing Library e `tsup` (build da biblioteca em `dist/`)
 
 ---
 
@@ -24,142 +23,60 @@ O projeto atende a diferentes ecossistemas institucionais com suporte nativo a v
 
 ```text
 psmp-design-system/
-├── .storybook/               # Configuração do Storybook (Vite, preview, estilos)
-│   ├── main.ts
-│   └── preview.tsx
+├── .storybook/                   # Configuração do Storybook (main, preview, manager)
+├── public/                       # Assets estáticos (logos e cartazes CIPA)
 ├── src/
-│   ├── components/           # Componentes base do Design System
-│   │   ├── Button.tsx        # Componente Button e variantes CVA
-│   │   └── index.ts          # Barrel exports
-│   ├── pages/                # Next.js Pages Router
-│   │   ├── _app.tsx          # Importação de estilos globais
-│   │   └── index.tsx         # Showcase interativo dos componentes
-│   ├── stories/              # Stories organizadas por projeto
-│   │   ├── cipa/             # Projeto CIPA (CIPA/Button)
-│   │   ├── intranet/         # Projeto Intranet (Intranet/Button)
-│   │   └── sistema-caf/      # Projeto Sistema-CAF (Sistema-CAF/Button)
+│   ├── components/
+│   │   ├── core/                 # Primitivas compartilhadas (Button, Input, Modal, Alert, etc.)
+│   │   ├── cipa/                 # Módulo CIPA SMUL (Header, AlertBanner, Campanhas, OCR)
+│   │   ├── intranet/             # Módulo Intranet SMUL (Header, Sidebar, Card, Post, EventCard)
+│   │   ├── sistema-caf/          # Módulo Sistema-CAF (CafHeader, CafCard, CafTable)
+│   │   └── index.ts              # Barrel central de exportação
+│   ├── stories/
+│   │   ├── docs/                 # Introdução, Design Tokens, Acessibilidade, Iconografia
+│   │   ├── core/                 # Core/Layout, Core/UI, Core/Form, Core/Feedback
+│   │   ├── cipa/                 # CIPA/Layout, CIPA/UI, CIPA/Campanhas
+│   │   ├── intranet/             # Intranet/Layout, Intranet/UI, Intranet/Feed
+│   │   └── sistema-caf/          # Sistema-CAF/Layout, Sistema-CAF/UI
 │   ├── styles/
-│   │   └── globals.css       # Configuração Tailwind CSS v4 (@import "tailwindcss")
-│   └── utils/
-│       └── cn.ts             # Utilitário cn (clsx + tailwind-merge)
+│   │   └── globals.css           # Tailwind CSS v4 (@theme tokens + .dark + .high-contrast)
+│   ├── utils/                    # Utilitários, CVA variants e módulos CIPA (OCR, datas, a11y)
+│   └── pages/                    # Vitrine Next.js Pages Router
 ├── package.json
-├── postcss.config.mjs
-├── tsconfig.json
-└── next.config.mjs
+├── tsup.config.ts
+└── vitest.config.ts
 ```
 
 ---
 
-## 🚀 Começando
+## 🚀 Scripts Disponíveis
 
-### Pré-requisitos
-
-- **Node.js**: v20+ ou v24+
-- **npm**: v10+ ou v11+
-
-### Instalação
-
-```bash
-git clone https://github.com/smdu-sp/pmsp-design-system.git
-cd pmsp-design-system
-npm install
-```
-
-### Scripts Disponíveis
-
-| Comando                   | Descrição                                                               |
-| :------------------------ | :---------------------------------------------------------------------- |
-| `npm run dev`             | Inicia o servidor de desenvolvimento Next.js em `http://localhost:3000` |
-| `npm run build`           | Compila a aplicação Next.js para produção                               |
-| `npm run start`           | Inicia o servidor Next.js compilado                                     |
-| `npm run storybook`       | Inicia o Storybook na porta `6006` (`http://localhost:6006`)            |
-| `npm run build-storybook` | Gera a versão estática do Storybook na pasta `storybook-static/`        |
+| Comando | Descrição |
+| :--- | :--- |
+| `npm run storybook` | Inicia o Storybook em `http://localhost:6006` |
+| `npm run build-storybook` | Gera a versão estática do Storybook em `storybook-static/` |
+| `npm run build:lib` | Compila a biblioteca para distribuição em `dist/` (ESM, CJS e `.d.ts`) |
+| `npm run typecheck` | Valida tipagem TypeScript (`tsc --noEmit`) |
+| `npm run lint` | Executa análise estática com ESLint |
+| `npm test` | Executa testes unitários com Vitest |
+| `npm run dev` / `npm run build` | Desenvolvimento e build da vitrine Next.js |
 
 ---
 
-## 🧩 Componente Base: `Button`
+## 📦 Uso dos Componentes
 
-O componente `Button` suporta variantes flexíveis, tamanhos, bordas arredondadas e composição polimórfica com elementos como `<a>` ou links do Next.js via `asChild`.
-
-### Exemplo de Uso Básico
+Todos os componentes podem ser importados pelo ponto central ou pelos sub-entrypoints de módulo:
 
 ```tsx
-import { Button } from "@/components/Button";
-
-export default function Exemplo() {
-  return (
-    <div className="flex gap-4">
-      {/* Botão Primário */}
-      <Button variant="primary" size="md">
-        Salvar Alterações
-      </Button>
-
-      {/* Botão Secundário */}
-      <Button variant="secondary" size="md">
-        Cancelar
-      </Button>
-
-      {/* Botão com Borda Totalmente Arredondada (Pill) */}
-      <Button variant="primary" rounded="full">
-        Confirmar
-      </Button>
-    </div>
-  );
-}
+import {
+  Button,
+  Alert,
+  CipaHeader,
+  CipaCampaignCard,
+  IntranetHeader,
+  CafTable,
+} from "psmp-design-system";
+import "psmp-design-system/styles";
 ```
 
-### Polimorfismo com `asChild`
-
-Com a propriedade `asChild`, o botão delega sua renderização para o elemento filho imediato (utilizando o `@radix-ui/react-slot`), preservando todas as classes de estilo e acessibilidade:
-
-```tsx
-import Link from "next/link";
-import { Button } from "@/components/Button";
-
-export default function LinkButton() {
-  return (
-    <Button asChild variant="secondary">
-      <Link href="/relatorios">
-        Acessar Relatórios
-      </Link>
-    </Button>
-  );
-}
-```
-
-## 🎨 Utilitário `cn`
-
-Localizado em `src/utils/cn.ts`, combina `clsx` e `tailwind-merge` para permitir a passagem de classes condicionais e sobrescrita segura de utilitários Tailwind:
-
-```ts
-import { cn } from "@/utils/cn";
-
-// Exemplo:
-cn("bg-slate-900 text-white", isPending && "opacity-50", customClassName);
-```
-
----
-
-## 📚 Multi-Projeto no Storybook
-
-As stories estão organizadas em diretórios independentes dentro de `src/stories/` para permitir que cada projeto mantenha seus casos de uso contextualizados:
-
-1. **CIPA (`src/stories/cipa/`)**:
-   - Título: `CIPA/Button`
-   - Exemplos: `Primary` (Inspeção de segurança), `Secondary` (Atas e normas), `CustomStyle` (Alerta de risco).
-
-2. **Sistema-CAF (`src/stories/sistema-caf/`)**:
-   - Título: `Sistema-CAF/Button`
-   - Exemplos: `Primary` (Aprovação de pedido), `Secondary` (Filtros), `CustomStyle` (Comprovante financeiro).
-
-3. **Intranet (`src/stories/intranet/`)**:
-   - Título: `Intranet/Button`
-   - Exemplos: `Primary` (Portal do colaborador), `Secondary` (Contracheque), `CustomStyle` (Comunicados).
-
----
-
-## 🤝 Padrões de Contribuição
-
-1. **Novos Componentes**: Devem ser criados em `src/components/`, exportados pelo barrel `src/components/index.ts` e utilizar o `cn()` com CVA.
-2. **Polimorfismo**: Sempre que aplicável, utilize `@radix-ui/react-slot` com `asChild`.
-3. **Novas Stories**: Adicione as stories contextuais na pasta do projeto correspondente em `src/stories/<projeto>/`.
+Entrypoints dedicados por módulo também estão disponíveis (`psmp-design-system/core`, `psmp-design-system/cipa`, `psmp-design-system/intranet`, `psmp-design-system/sistema-caf`).

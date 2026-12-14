@@ -32,27 +32,54 @@ const PMSP_CUSTOM_VIEWPORTS = {
 };
 
 const COMPONENT_IMPORT_MAP: Record<string, string> = {
-  Button: 'import { Button } from "@/components/Button";',
-  Card: 'import { Card } from "@/components/Card";',
-  CafCard: 'import { CafCard } from "@/components/CafCard";',
-  Table: 'import { Table } from "@/components/Table";',
-  CafTable: 'import { CafTable, CafScoreBadge } from "@/components/CafTable";',
-  Dropdown: 'import { Dropdown } from "@/components/Dropdown";',
-  CafHeader: 'import { CafHeader } from "@/components/CafHeader";',
-  IntranetHeader: 'import { IntranetHeader } from "@/components/IntranetHeader";',
-  IntranetSidebar: 'import { IntranetSidebar } from "@/components/IntranetSidebar";',
-  Badge: 'import { Badge } from "@/components/Badge";',
-  Alert: 'import { Alert } from "@/components/Alert";',
-  Input: 'import { Input } from "@/components/Input";',
-  FormField: 'import { FormField, Input } from "@/components/Input";',
-  Textarea: 'import { Textarea } from "@/components/Textarea";',
-  Skeleton: 'import { Skeleton } from "@/components/Skeleton";',
-  Modal: 'import { Modal } from "@/components/Modal";',
-  Tabs: 'import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/Tabs";',
-  Breadcrumb: 'import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@/components/Breadcrumb";',
-  Tooltip: 'import { Tooltip } from "@/components/Tooltip";',
-  AccessibilityBar: 'import { AccessibilityBar } from "@/components/AccessibilityBar";',
-  ToastProvider: 'import { ToastProvider, useToast } from "@/components/Toast";',
+  // Core
+  Button: 'import { Button } from "@/components";',
+  Card: 'import { Card } from "@/components";',
+  Table: 'import { Table } from "@/components";',
+  Dropdown: 'import { Dropdown } from "@/components";',
+  Badge: 'import { Badge } from "@/components";',
+  Alert: 'import { Alert } from "@/components";',
+  Input: 'import { Input, FormField } from "@/components";',
+  FormField: 'import { FormField, Input } from "@/components";',
+  Textarea: 'import { Textarea } from "@/components";',
+  Skeleton: 'import { Skeleton } from "@/components";',
+  Modal: 'import { Modal } from "@/components";',
+  Tabs: 'import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components";',
+  Breadcrumb:
+    'import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@/components";',
+  Tooltip: 'import { Tooltip } from "@/components";',
+  AccessibilityBar: 'import { AccessibilityBar } from "@/components";',
+  ToastProvider: 'import { ToastProvider, useToast } from "@/components";',
+
+  // Sistema-CAF
+  CafCard: 'import { CafCard } from "@/components";',
+  CafHeader: 'import { CafHeader } from "@/components";',
+  CafTable: 'import { CafTable, CafScoreBadge } from "@/components";',
+
+  // Intranet
+  IntranetHeader: 'import { IntranetHeader } from "@/components";',
+  IntranetSidebar: 'import { IntranetSidebar } from "@/components";',
+  IntranetCard: 'import { IntranetCard } from "@/components";',
+  IntranetEventCard: 'import { IntranetEventCard } from "@/components";',
+  IntranetPost: 'import { IntranetPost } from "@/components";',
+
+  // CIPA
+  CipaAccessibilityBar: 'import { CipaAccessibilityBar } from "@/components";',
+  CipaHeader: 'import { CipaHeader } from "@/components";',
+  CipaAlertBanner: 'import { CipaAlertBanner } from "@/components";',
+  CipaPageHeader: 'import { CipaPageHeader } from "@/components";',
+  CipaBackLink: 'import { CipaBackLink } from "@/components";',
+  CipaFooter: 'import { CipaFooter } from "@/components";',
+  CipaButton: 'import { CipaButton } from "@/components";',
+  CipaCard: 'import { CipaCard } from "@/components";',
+  CipaAccordion: 'import { CipaAccordion } from "@/components";',
+  CipaVideoCard: 'import { CipaVideoCard } from "@/components";',
+  CipaCampaignArt: 'import { CipaCampaignArt } from "@/components";',
+  CipaCampaignCard: 'import { CipaCampaignCard } from "@/components";',
+  CipaCampaignLightbox: 'import { CipaCampaignLightbox } from "@/components";',
+  CipaCampaignSlideItem: 'import { CipaCampaignSlideItem } from "@/components";',
+  CipaCampaignPreview: 'import { CipaCampaignPreview } from "@/components";',
+  CipaCampaignUploadModal: 'import { CipaCampaignUploadModal } from "@/components";',
 };
 
 function resolveImportStatement(storyContext: any, code?: string): string {
@@ -61,41 +88,48 @@ function resolveImportStatement(storyContext: any, code?: string): string {
     storyContext?.component?.name ||
     "";
 
+  if (componentName === "Table" && code && (code.includes("<TableHeader") || code.includes("<TableRow"))) {
+    return 'import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components";';
+  }
+
+  if (componentName && COMPONENT_IMPORT_MAP[componentName]) {
+    return COMPONENT_IMPORT_MAP[componentName];
+  }
+
   const title = (storyContext?.title || "").toLowerCase();
 
   if (title.includes("intranet") && title.includes("sidebar")) {
-    return 'import { IntranetSidebar } from "@/components/IntranetSidebar";';
+    return COMPONENT_IMPORT_MAP.IntranetSidebar;
   }
   if (title.includes("intranet") && title.includes("header")) {
-    return 'import { IntranetHeader } from "@/components/IntranetHeader";';
+    return COMPONENT_IMPORT_MAP.IntranetHeader;
+  }
+  if (title.includes("intranet") && title.includes("eventcard")) {
+    return COMPONENT_IMPORT_MAP.IntranetEventCard;
+  }
+  if (title.includes("intranet") && title.includes("post")) {
+    return COMPONENT_IMPORT_MAP.IntranetPost;
+  }
+  if (title.includes("intranet") && title.includes("card")) {
+    return COMPONENT_IMPORT_MAP.IntranetCard;
   }
   if (title.includes("sistema-caf") && title.includes("header")) {
-    return 'import { CafHeader } from "@/components/CafHeader";';
+    return COMPONENT_IMPORT_MAP.CafHeader;
   }
   if (title.includes("sistema-caf") && title.includes("table")) {
-    return 'import { CafTable, CafScoreBadge } from "@/components/CafTable";';
+    return COMPONENT_IMPORT_MAP.CafTable;
   }
   if (title.includes("sistema-caf") && title.includes("card")) {
-    return 'import { CafCard } from "@/components/CafCard";';
+    return COMPONENT_IMPORT_MAP.CafCard;
   }
   if (title.includes("table")) {
     if (code && (code.includes("<TableHeader") || code.includes("<TableRow"))) {
-      return 'import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/Table";';
+      return 'import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components";';
     }
-    return 'import { Table } from "@/components/Table";';
+    return COMPONENT_IMPORT_MAP.Table;
   }
   if (title.includes("dropdown")) {
-    return 'import { Dropdown } from "@/components/Dropdown";';
-  }
-  if (title.includes("button")) {
-    return 'import { Button } from "@/components/Button";';
-  }
-  if (title.includes("card")) {
-    return 'import { Card } from "@/components/Card";';
-  }
-
-  if (COMPONENT_IMPORT_MAP[componentName]) {
-    return COMPONENT_IMPORT_MAP[componentName];
+    return COMPONENT_IMPORT_MAP.Dropdown;
   }
 
   return "";
@@ -108,6 +142,7 @@ const KNOWN_LUCIDE_ICONS = [
   "HelpCircle",
   "Info",
   "ShieldCheck",
+  "ShieldAlert",
   "FileText",
   "AlertTriangle",
   "CheckCircle2",
@@ -134,6 +169,7 @@ const KNOWN_LUCIDE_ICONS = [
   "Search",
   "Trash2",
   "ExternalLink",
+  "Upload",
   "UploadCloud",
   "Building2",
   "Bell",
@@ -151,6 +187,8 @@ const KNOWN_LUCIDE_ICONS = [
   "Contact",
   "Newspaper",
   "LifeBuoy",
+  "RotateCcw",
+  "Eye",
 ];
 
 function resolveIconImports(code: string): string {
@@ -174,10 +212,20 @@ const preview: Preview = {
       storySort: {
         order: [
           "Docs",
-          ["Introdução", "Design Tokens & Cores", "Acessibilidade (e-MAG & WCAG)", "Iconografia"],
+          [
+            "Introdução",
+            "Design Tokens & Cores",
+            "Acessibilidade (e-MAG & WCAG)",
+            "Iconografia",
+          ],
+          "Core",
+          ["Layout", "UI", "Form", "Feedback"],
           "CIPA",
+          ["Layout", "UI", "Campanhas"],
           "Intranet",
+          ["Layout", "UI", "Feed"],
           "Sistema-CAF",
+          ["Layout", "UI"],
         ],
       },
     },
@@ -203,8 +251,8 @@ const preview: Preview = {
 
           let cleanCode = code.trim();
 
-          // Unwrap decorative center containers if present in generated JSX
-          const centerDivRegex = /^<div[^>]*className=["'][^"']*justify-center[^"']*["'][^>]*>\s*([\s\S]*?)\s*<\/div>$/;
+          const centerDivRegex =
+            /^<div[^>]*className=["'][^"']*justify-center[^"']*["'][^>]*>\s*([\s\S]*?)\s*<\/div>$/;
           const match = cleanCode.match(centerDivRegex);
           if (match && match[1]) {
             cleanCode = match[1].trim();
@@ -217,7 +265,9 @@ const preview: Preview = {
           const importLine = resolveImportStatement(storyContext, cleanCode);
           const iconImportLine = resolveIconImports(cleanCode);
 
-          const imports = [importLine, iconImportLine].filter(Boolean).join("\n");
+          const imports = [importLine, iconImportLine]
+            .filter(Boolean)
+            .join("\n");
           if (imports) {
             return `${imports}\n\n${cleanCode}`;
           }

@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { IntranetHeader, type IntranetHeaderProps, INTRANET_DEFAULT_NOTIFICATIONS, INTRANET_THEME_OPTIONS, INTRANET_DEFAULT_USER } from "@/components/IntranetHeader";
+import { IntranetHeader, type IntranetHeaderProps, INTRANET_DEFAULT_NOTIFICATIONS, INTRANET_THEME_OPTIONS, INTRANET_DEFAULT_USER } from "@/components";
 
 const meta: Meta<IntranetHeaderProps> = {
   title: "Intranet/Layout/Header",

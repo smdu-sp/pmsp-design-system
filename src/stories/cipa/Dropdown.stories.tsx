@@ -1,7 +1,7 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, within } from "storybook/test";
-import { Dropdown, type DropdownProps } from "@/components/Dropdown";
+import { Dropdown, type DropdownProps } from "@/components";
 import { STORY_ICONS, STORY_ICON_NAMES, type StoryIconName } from "../iconGallery";
 import { MoreVertical, ChevronDown, Edit, Copy, Share2, Trash2, User, Settings, LogOut, HelpCircle, Bell, Check, Filter } from "lucide-react";
 

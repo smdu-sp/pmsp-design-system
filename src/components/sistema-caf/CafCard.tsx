@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Plus } from "lucide-react";
-import { Card, type CardProps } from "./Card";
+import { Card, type CardProps } from "../core/Card";
 import { cn } from "@/utils/cn";
 
 export interface CafCardProps extends Omit<CardProps, "variant"> {

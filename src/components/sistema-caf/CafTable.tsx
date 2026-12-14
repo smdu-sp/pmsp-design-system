@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Table, type TableProps, type TableColumn } from "./Table";
+import { Table, type TableProps, type TableColumn } from "../core/Table";
 import {
   formatCafScore,
   getCafScoreBadgeClass,

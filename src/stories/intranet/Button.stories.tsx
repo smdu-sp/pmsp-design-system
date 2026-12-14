@@ -1,7 +1,7 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Megaphone, Image as ImageIcon, Send } from "lucide-react";
-import { Button, type ButtonProps } from "@/components/Button";
+import { Button, type ButtonProps } from "@/components";
 import { STORY_ICONS, STORY_ICON_NAMES, type StoryIconName } from "../iconGallery";
 
 export interface ButtonStoryProps extends Omit<ButtonProps, "leftIcon" | "rightIcon"> {

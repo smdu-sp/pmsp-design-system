@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { IntranetEventCard, type IntranetEventCardProps } from "@/components/IntranetEventCard";
+import { IntranetEventCard, type IntranetEventCardProps } from "@/components";
 import { INTRANET_SAMPLE_EVENT, INTRANET_SAMPLE_EVENTS_LIST } from "@/utils/intranetEventCard";
 
 const meta: Meta<IntranetEventCardProps> = {
