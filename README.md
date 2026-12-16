@@ -63,10 +63,22 @@ psmp-design-system/
 
 ---
 
-## 📦 Uso dos Componentes
+## 📦 Instalação em Outros Projetos (GitHub Packages)
 
-Todos os componentes podem ser importados pelo ponto central ou pelos sub-entrypoints de módulo:
+### 1. Configurar o `.npmrc` no projeto consumidor
+Crie ou atualize o arquivo `.npmrc` na raiz do projeto consumidor (ex.: `sistema-CAF` ou `intranet`):
 
+```ini
+@smdu-sp:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+### 2. Instalar o pacote
+```bash
+npm install @smdu-sp/pmsp-design-system
+```
+
+### 3. Importar componentes e estilos
 ```tsx
 import {
   Button,
@@ -75,8 +87,44 @@ import {
   CipaCampaignCard,
   IntranetHeader,
   CafTable,
-} from "psmp-design-system";
-import "psmp-design-system/styles";
+} from "@smdu-sp/pmsp-design-system";
+import "@smdu-sp/pmsp-design-system/styles";
 ```
 
-Entrypoints dedicados por módulo também estão disponíveis (`psmp-design-system/core`, `psmp-design-system/cipa`, `psmp-design-system/intranet`, `psmp-design-system/sistema-caf`).
+Entrypoints dedicados por módulo também estão disponíveis:
+- `@smdu-sp/pmsp-design-system/core`
+- `@smdu-sp/pmsp-design-system/cipa`
+- `@smdu-sp/pmsp-design-system/intranet`
+- `@smdu-sp/pmsp-design-system/sistema-caf`
+
+### 4. Integração com Tailwind CSS
+- **Tailwind CSS v4** (no `globals.css` do consumidor):
+  ```css
+  @import "tailwindcss";
+  @import "@smdu-sp/pmsp-design-system/styles";
+  @source "../node_modules/@smdu-sp/pmsp-design-system/dist";
+  ```
+- **Tailwind CSS v3** (no `tailwind.config.mjs` do consumidor, ex.: `sistema-CAF`):
+  ```js
+  content: [
+    "./app/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./node_modules/@smdu-sp/pmsp-design-system/dist/**/*.{js,mjs}",
+  ],
+  ```
+
+---
+
+## 🌐 Publicação de Novas Versões & Storybook Online
+
+### Lançar uma nova versão do pacote
+1. Atualize a versão semântica e envie a tag:
+   ```bash
+   npm version patch   # ou minor / major
+   git push origin main --follow-tags
+   ```
+2. Crie uma **Release** no GitHub para a tag gerada — o workflow `.github/workflows/publish.yml` executará automaticamente `typecheck`, `test`, `build:lib` e publicará no **GitHub Packages**.
+
+### Storybook Online (GitHub Pages)
+A cada push na `main`, o workflow `.github/workflows/storybook-pages.yml` gera e publica o Storybook em `https://smdu-sp.github.io/pmsp-design-system/`.
+- **Configuração única no repositório**: acesse **Settings → Pages → Build and deployment** e selecione **Source: GitHub Actions**.

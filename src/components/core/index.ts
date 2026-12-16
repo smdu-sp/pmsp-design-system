@@ -1,4 +1,11 @@
-export { Button, buttonVariants, type ButtonProps } from "./Button";
+export {
+  Button,
+  buttonVariants,
+  type ButtonProps,
+  type ButtonRoundedOption,
+  type ButtonTheme,
+} from "./Button";
+export type { ButtonVariant, ButtonSize } from "@/utils/button";
 export { Card, cardVariants, type CardProps } from "./Card";
 export {
   Table,

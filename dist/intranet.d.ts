@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { c as ButtonVariant } from './button-DNQiyIIY.js';
+import { c as ButtonVariant } from './button-KkM4_cWt.js';
 import { b as IntranetCardVariant, I as IntranetCardAvatar, a as IntranetCardTextItem } from './intranetCard-CskI_nwG.js';
 import 'class-variance-authority/types';
 
@@ -406,5 +406,5 @@ interface IntranetEventCardProps extends Omit<React.HTMLAttributes<HTMLElement>,
  */
 declare const IntranetEventCard: React.ForwardRefExoticComponent<IntranetEventCardProps & React.RefAttributes<HTMLElement>>;
 
-export { INTRANET_DEFAULT_CURRENT_USER, INTRANET_DEFAULT_NOTIFICATIONS, INTRANET_DEFAULT_POST_COMMENTS, INTRANET_DEFAULT_SIDEBAR_ITEMS, INTRANET_DEFAULT_USER, INTRANET_SAMPLE_POST, INTRANET_THEME_OPTIONS, IntranetCard, IntranetCardAvatar, IntranetCardTextItem, IntranetCardVariant, IntranetEventCard, IntranetHeader, IntranetPost, IntranetSidebar, getIntranetSidebarContainerClass, getIntranetSidebarItemClass, getIntranetSupportCardClass };
+export { ButtonVariant, INTRANET_DEFAULT_CURRENT_USER, INTRANET_DEFAULT_NOTIFICATIONS, INTRANET_DEFAULT_POST_COMMENTS, INTRANET_DEFAULT_SIDEBAR_ITEMS, INTRANET_DEFAULT_USER, INTRANET_SAMPLE_POST, INTRANET_THEME_OPTIONS, IntranetCard, IntranetCardAvatar, IntranetCardTextItem, IntranetCardVariant, IntranetEventCard, IntranetHeader, IntranetPost, IntranetSidebar, getIntranetSidebarContainerClass, getIntranetSidebarItemClass, getIntranetSupportCardClass };
 export type { IntranetCardProps, IntranetDropdownType, IntranetEventCardProps, IntranetHeaderProps, IntranetNotification, IntranetPostAuthor, IntranetPostComment, IntranetPostCurrentUser, IntranetPostProps, IntranetSidebarItem, IntranetSidebarProps, IntranetTheme, IntranetThemeOption, IntranetUser, IntranetUserMenuItem };

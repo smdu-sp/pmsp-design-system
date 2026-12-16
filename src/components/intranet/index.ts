@@ -41,3 +41,4 @@ export {
   IntranetEventCard,
   type IntranetEventCardProps,
 } from "./IntranetEventCard";
+export type { ButtonVariant } from "@/utils/button";

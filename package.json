@@ -1,7 +1,19 @@
 {
-  "name": "psmp-design-system",
+  "name": "@smdu-sp/pmsp-design-system",
   "version": "0.1.0",
-  "private": true,
+  "description": "Biblioteca oficial de componentes Design System da SMUL / Prefeitura de São Paulo (Core, CIPA, Intranet e Sistema-CAF).",
+  "license": "MIT",
+  "homepage": "https://smdu-sp.github.io/pmsp-design-system/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/smdu-sp/pmsp-design-system.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -66,6 +78,7 @@
     "dev": "next dev",
     "build": "next build",
     "build:lib": "tsup",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build:lib",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
