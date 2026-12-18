@@ -1,5 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { expect, userEvent, within } from "storybook/test";
 import { Modal, type ModalProps } from "@/components";
 import { Button } from "@/components";
 
@@ -48,5 +49,21 @@ export const Interactive: Story = {
         </Modal>
       </>
     );
+  },
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+
+    await step("Abre o modal ao clicar no botão", async () => {
+      await userEvent.click(
+        canvas.getByRole("button", { name: "Abrir Modal" }),
+      );
+      await expect(
+        await within(document.body).findByRole("dialog"),
+      ).toBeInTheDocument();
+    });
+
+    await step("Fecha o modal com a tecla Escape", async () => {
+      await userEvent.keyboard("{Escape}");
+    });
   },
 };

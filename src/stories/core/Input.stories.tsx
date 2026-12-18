@@ -69,3 +69,16 @@ export const InvalidState: Story = {
     </FormField>
   ),
 };
+
+export const LoadingAndDisabled: Story = {
+  render: () => (
+    <div className="space-y-4">
+      <FormField label="Consultando cadastro...">
+        <Input isLoading defaultValue="6016.2026/0019283-4" />
+      </FormField>
+      <FormField label="Campo somente leitura / desabilitado">
+        <Input disabled defaultValue="SMUL — Unidade Central" />
+      </FormField>
+    </div>
+  ),
+};

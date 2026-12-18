@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Changelog" />
+
+# Changelog
+
+Histórico de versões publicadas do pacote **`@smdu-sp/pmsp-design-system`**.
+
+---
+
+## `v0.1.0` — Lançamento Inicial
+
+### Adicionado
+- **Módulo Core** (`@smdu-sp/pmsp-design-system/core`): `AccessibilityBar`, `Alert`, `Badge`, `Breadcrumb`, `Button`, `Card`, `Dropdown`, `Input` (+ `FormField`), `Modal`, `Skeleton`, `Table`, `Tabs`, `Textarea`, `ToastProvider`/`useToast` e `Tooltip`.
+- **Módulo CIPA SMUL** (`@smdu-sp/pmsp-design-system/cipa`): `CipaAccessibilityBar`, `CipaHeader`, `CipaAlertBanner`, `CipaPageHeader`, `CipaBackLink`, `CipaFooter`, `CipaButton`, `CipaCard`, `CipaAccordion`, `CipaVideoCard`, `CipaCampaignArt`, `CipaCampaignCard`, `CipaCampaignLightbox`, `CipaCampaignSlideItem`, `CipaCampaignPreview`, `CipaCampaignUploadModal` (com OCR via `tesseract.js` e `sonner`) e `CipaMotionProvider`.
+- **Módulo Intranet SMUL** (`@smdu-sp/pmsp-design-system/intranet`): `IntranetHeader`, `IntranetSidebar`, `IntranetCard`, `IntranetPost` e `IntranetEventCard`.
+- **Módulo Sistema-CAF** (`@smdu-sp/pmsp-design-system/sistema-caf`): `CafHeader`, `CafCard`, `CafTable` e `CafScoreBadge`.
+- **Tokens Tailwind v4** (`@smdu-sp/pmsp-design-system/styles`): cores SMUL (`#0b3299`), CIPA (`#1f7a3d`), superfícies e suporte completo a `.dark` e `.high-contrast`.
+- **Distribuição e CI/CD**: build ESM/CJS/DTS via `tsup`, publicação automatizada no GitHub Packages e Storybook online no GitHub Pages.

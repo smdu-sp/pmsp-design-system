@@ -217,15 +217,16 @@ const preview: Preview = {
             "Design Tokens & Cores",
             "Acessibilidade (e-MAG & WCAG)",
             "Iconografia",
+            "Changelog",
           ],
           "Core",
           ["Layout", "UI", "Form", "Feedback"],
           "CIPA",
-          ["Layout", "UI", "Campanhas"],
+          ["Layout", "UI", "Campanhas", "Templates"],
           "Intranet",
-          ["Layout", "UI", "Feed"],
+          ["Layout", "UI", "Feed", "Templates"],
           "Sistema-CAF",
-          ["Layout", "UI"],
+          ["Layout", "UI", "Templates"],
         ],
       },
     },
@@ -233,6 +234,15 @@ const preview: Preview = {
       viewports: {
         ...PMSP_CUSTOM_VIEWPORTS,
         ...INITIAL_VIEWPORTS,
+      },
+    },
+    a11y: {
+      config: {
+        rules: [
+          { id: "color-contrast", enabled: true },
+          { id: "label", enabled: true },
+          { id: "button-name", enabled: true },
+        ],
       },
     },
     controls: {

@@ -1,5 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { expect, userEvent, within } from "storybook/test";
 import { Toaster } from "sonner";
 import { Eye } from "lucide-react";
 import {
@@ -52,5 +53,24 @@ export const Interactive: Story = {
         />
       </CipaMotionProvider>
     );
+  },
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+
+    await step("Abre o lightbox da primeira campanha", async () => {
+      const openBtn = canvas.getByRole("button", {
+        name: new RegExp(CIPA_SAMPLE_CAMPAIGNS[0].title, "i"),
+      });
+      await userEvent.click(openBtn);
+      const dialog = await canvas.findByRole("dialog");
+      await expect(dialog).toBeInTheDocument();
+    });
+
+    await step("Navega para o próximo cartaz e fecha com Escape", async () => {
+      const nextBtn = canvas.getByRole("button", { name: "Próximo cartaz" });
+      await userEvent.click(nextBtn);
+      await expect(canvas.getByText("2 / 2")).toBeInTheDocument();
+      await userEvent.keyboard("{Escape}");
+    });
   },
 };

@@ -55,15 +55,97 @@ Esta página documenta os tokens visuais definidos no bloco `@theme` em `src/sty
   </div>
 </div>
 
-| Token Tailwind v4 | Variável CSS | Hexadecimal | Uso Recomendado |
-| :--- | :--- | :--- | :--- |
-| `bg-smul` / `text-smul` | `--color-smul` | `#0b3299` | Cabeçalhos principais, botões primários da Intranet e Sistema-CAF |
-| `bg-smul-hover` | `--color-smul-hover` | `#082878` | Estado hover/ativo de botões e links institucionais |
-| `bg-smul-soft` | `--color-smul-soft` | `#e8effe` | Fundos de seleção, tags ativas e destaques leves |
-| `bg-cipa` / `text-cipa` | `--color-cipa` | `#1f7a3d` | Identidade principal da CIPA SMUL, pílulas ativas, banners e CTAs |
-| `bg-cipa-hover` | `--color-cipa-hover` | `#196331` | Estado hover de ações primárias da CIPA |
-| `bg-surface` | `--color-surface` | `#fbfbfd` | Fundo principal das páginas institucionais |
-| `bg-surface-muted` | `--color-surface-muted` | `#f5f5f7` | Caixas informativas e áreas de destaque secundário |
+<div className="w-full overflow-x-auto rounded-xl border border-slate-200 bg-white my-6">
+  <table className="w-full border-collapse text-left text-xs">
+    <thead>
+      <tr className="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
+        <th className="py-3 px-4">Token Tailwind v4</th>
+        <th className="py-3 px-4">Variável CSS</th>
+        <th className="py-3 px-4">Hexadecimal</th>
+        <th className="py-3 px-4">Uso Recomendado</th>
+      </tr>
+    </thead>
+    <tbody className="divide-y divide-slate-100 text-slate-700">
+      <tr>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>bg-smul</code> / <code>text-smul</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>--color-smul</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap">
+          <span className="inline-flex items-center gap-2">
+            <span className="inline-block w-3 h-3 rounded-full bg-[#0b3299] border border-black/10" />
+            <code>#0b3299</code>
+          </span>
+        </td>
+        <td className="py-3 px-4">Cabeçalhos principais, botões primários da Intranet e Sistema-CAF</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>bg-smul-hover</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>--color-smul-hover</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap">
+          <span className="inline-flex items-center gap-2">
+            <span className="inline-block w-3 h-3 rounded-full bg-[#082878] border border-black/10" />
+            <code>#082878</code>
+          </span>
+        </td>
+        <td className="py-3 px-4">Estado hover/ativo de botões e links institucionais</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>bg-smul-soft</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>--color-smul-soft</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap">
+          <span className="inline-flex items-center gap-2">
+            <span className="inline-block w-3 h-3 rounded-full bg-[#e8effe] border border-black/10" />
+            <code>#e8effe</code>
+          </span>
+        </td>
+        <td className="py-3 px-4">Fundos de seleção, tags ativas e destaques leves</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>bg-cipa</code> / <code>text-cipa</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>--color-cipa</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap">
+          <span className="inline-flex items-center gap-2">
+            <span className="inline-block w-3 h-3 rounded-full bg-[#1f7a3d] border border-black/10" />
+            <code>#1f7a3d</code>
+          </span>
+        </td>
+        <td className="py-3 px-4">Identidade principal da CIPA SMUL, pílulas ativas, banners e CTAs</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>bg-cipa-hover</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>--color-cipa-hover</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap">
+          <span className="inline-flex items-center gap-2">
+            <span className="inline-block w-3 h-3 rounded-full bg-[#196331] border border-black/10" />
+            <code>#196331</code>
+          </span>
+        </td>
+        <td className="py-3 px-4">Estado hover de ações primárias da CIPA</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>bg-surface</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>--color-surface</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap">
+          <span className="inline-flex items-center gap-2">
+            <span className="inline-block w-3 h-3 rounded-full bg-[#fbfbfd] border border-slate-300" />
+            <code>#fbfbfd</code>
+          </span>
+        </td>
+        <td className="py-3 px-4">Fundo principal das páginas institucionais</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>bg-surface-muted</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>--color-surface-muted</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap">
+          <span className="inline-flex items-center gap-2">
+            <span className="inline-block w-3 h-3 rounded-full bg-[#f5f5f7] border border-slate-300" />
+            <code>#f5f5f7</code>
+          </span>
+        </td>
+        <td className="py-3 px-4">Caixas informativas e áreas de destaque secundário</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ---
 
@@ -71,12 +153,57 @@ Esta página documenta os tokens visuais definidos no bloco `@theme` em `src/sty
 
 Utilizadas em `Alert`, `Badge`, ícones de tabela e estados de validação:
 
-| Status | Fundo Claro | Texto / Ícone | Borda | Aplicação |
-| :--- | :--- | :--- | :--- | :--- |
-| **Sucesso** | `bg-emerald-50` | `text-emerald-800` | `border-emerald-200` | Processo aprovado, alvará emitido, ação salva |
-| **Atenção** | `bg-amber-50` | `text-amber-800` | `border-amber-200` | Prazo expirando, pendência documental |
-| **Erro / Destrutivo** | `bg-rose-50` | `text-rose-800` | `border-rose-200` | Erro de validação, processo cancelado, indeferido |
-| **Informativo** | `bg-blue-50` | `text-blue-800` | `border-blue-200` | Comunicados gerais, instruções ao munícipe |
+<div className="w-full overflow-x-auto rounded-xl border border-slate-200 bg-white my-6">
+  <table className="w-full border-collapse text-left text-xs">
+    <thead>
+      <tr className="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
+        <th className="py-3 px-4">Status</th>
+        <th className="py-3 px-4">Fundo Claro</th>
+        <th className="py-3 px-4">Texto / Ícone</th>
+        <th className="py-3 px-4">Borda</th>
+        <th className="py-3 px-4">Aplicação</th>
+      </tr>
+    </thead>
+    <tbody className="divide-y divide-slate-100 text-slate-700">
+      <tr>
+        <td className="py-3 px-4">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Sucesso</span>
+        </td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>bg-emerald-50</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>text-emerald-800</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>border-emerald-200</code></td>
+        <td className="py-3 px-4">Processo aprovado, alvará emitido, ação salva</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-800 border border-amber-200">Atenção</span>
+        </td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>bg-amber-50</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>text-amber-800</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>border-amber-200</code></td>
+        <td className="py-3 px-4">Prazo expirando, pendência documental</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full font-semibold bg-rose-50 text-rose-800 border border-rose-200">Erro / Destrutivo</span>
+        </td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>bg-rose-50</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>text-rose-800</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>border-rose-200</code></td>
+        <td className="py-3 px-4">Erro de validação, processo cancelado, indeferido</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full font-semibold bg-blue-50 text-blue-800 border border-blue-200">Informativo</span>
+        </td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>bg-blue-50</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>text-blue-800</code></td>
+        <td className="py-3 px-4 font-mono whitespace-nowrap"><code>border-blue-200</code></td>
+        <td className="py-3 px-4">Comunicados gerais, instruções ao munícipe</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ---
 

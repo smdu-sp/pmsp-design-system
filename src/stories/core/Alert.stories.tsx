@@ -45,3 +45,39 @@ export const AllVariants: Story = {
     </div>
   ),
 };
+
+export const DismissibleWithAction: Story = {
+  render: () => {
+    const [visible, setVisible] = React.useState(true);
+    if (!visible) {
+      return (
+        <button
+          type="button"
+          onClick={() => setVisible(true)}
+          className="text-xs font-semibold text-smul underline cursor-pointer"
+        >
+          Exibir alerta novamente
+        </button>
+      );
+    }
+    return (
+      <div className="max-w-2xl">
+        <Alert
+          variant="warning"
+          title="Prazo próximo do vencimento"
+          onClose={() => setVisible(false)}
+          action={
+            <a
+              href="#revisar"
+              className="text-xs font-bold underline whitespace-nowrap"
+            >
+              Revisar agora
+            </a>
+          }
+        >
+          O protocolo SEI nº 6016.2026/0019283-4 vence em 24 horas.
+        </Alert>
+      </div>
+    );
+  },
+};
