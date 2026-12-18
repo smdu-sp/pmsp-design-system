@@ -3,64 +3,97 @@ import { Meta } from "@storybook/addon-docs/blocks";
 <Meta title="Docs/Introdução" />
 
 # PMSP Design System
-### Secretaria Municipal de Urbanismo e Licenciamento (SMUL) & Prefeitura de São Paulo
 
-O **PMSP Design System** é a biblioteca oficial de componentes de interface da SMUL / Prefeitura do Município de São Paulo, padronizando a experiência visual e a acessibilidade entre os ecossistemas **Core**, **CIPA SMUL**, **Intranet SMUL** e **Sistema-CAF**.
-
----
-
-## 🏛️ Pilares de Design
-
-1. **Acessibilidade Universal (e-MAG & WCAG 2.1/2.2 AA)**
-   - Navegação por teclado (`Tab`, `Escape`, setas direcionais e *focus trap* em modais).
-   - Suporte nativo ao modo **Alto Contraste** (`forced-colors` e `.high-contrast`).
-   - Respeito a `prefers-reduced-motion` (inclusive via `CipaMotionProvider`).
-   - Anéis de foco evidentes (`focus-visible`) e marcação WAI-ARIA semântica.
-
-2. **Tokens Centralizados (`Tailwind CSS v4 @theme`)**
-   - Paletas institucionais declaradas em `src/styles/globals.css`: Azul SMUL (`#0b3299`), Verde CIPA (`#1f7a3d`), superfícies neutras e estados semânticos.
-
-3. **Arquitetura Modular**
-   - Componentes organizados em `src/components/{core,cipa,intranet,sistema-caf}` e compilados em `dist/` com entrypoints independentes por módulo.
+Biblioteca de componentes da SMUL / Prefeitura de São Paulo, distribuída como o pacote **`@smdu-sp/pmsp-design-system`**.
 
 ---
 
-## 📦 Estrutura de Módulos no Storybook
+## 1. Pré-requisitos
 
-* 📘 **Docs**: Introdução, Design Tokens & Cores, Acessibilidade (e-MAG & WCAG) e Iconografia.
-* 🧩 **Core**:
-  * `Layout`: `AccessibilityBar`, `Breadcrumb`
-  * `UI`: `Badge`, `Modal`, `Skeleton`, `Tabs`, `Tooltip`
-  * `Form`: `Input` (+ `FormField`), `Textarea`
-  * `Feedback`: `Alert`, `Toast`
-* 🛡️ **CIPA**:
-  * `Layout`: `AccessibilityBar`, `Header`, `AlertBanner`, `PageHeader` (+ `CipaBackLink`), `Footer`
-  * `UI`: `Button`, `Card`, `Accordion`, `Table`, `Dropdown`, `VideoCard`
-  * `Campanhas`: `CampaignCard` (+ `CipaCampaignArt`), `CampaignLightbox`, `CampaignUploadModal` (com OCR via `tesseract.js` e notificações via `sonner`)
-* 🏢 **Intranet**:
-  * `Layout`: `Header`, `Sidebar`
-  * `UI`: `Button`, `Card`
-  * `Feed`: `Post`, `EventCard`
-* 🏛️ **Sistema-CAF**:
-  * `Layout`: `Header`
-  * `UI`: `Button`, `Card`, `Table` (`CafTable` + `CafScoreBadge`)
+- **Node.js** 20 ou superior
+- **React** e **React DOM** 18 ou superior
+- **Next.js** 14 ou superior
+- **Tailwind CSS** (v3 ou v4)
 
 ---
 
-## 📋 Comandos do Projeto
+## 2. Configurar o acesso ao GitHub Packages
+
+O pacote é publicado no GitHub Packages, que exige um token mesmo para leitura.
+
+1. No GitHub, acesse **Settings → Developer settings → Personal access tokens → Tokens (classic)** e gere um token com a permissão **`read:packages`**.
+2. Na raiz do seu projeto, crie um arquivo `.npmrc` com:
+
+```ini
+@smdu-sp:registry=https://npm.pkg.github.com
+```
+
+3. Na sua máquina (fora do projeto, para não versionar o token), registre o token:
 
 ```bash
-# Executar o Storybook localmente (porta 6006)
-npm run storybook
-
-# Validar tipagem TypeScript
-npm run typecheck
-
-# Executar ESLint e testes unitários
-npm run lint
-npm test
-
-# Gerar build de biblioteca (dist/) e build estático do Storybook
-npm run build:lib
-npm run build-storybook
+npm config set //npm.pkg.github.com/:_authToken SEU_TOKEN_AQUI
 ```
+
+---
+
+## 3. Instalar
+
+```bash
+npm install @smdu-sp/pmsp-design-system
+```
+
+---
+
+## 4. Configurar o Tailwind CSS
+
+Os componentes usam classes do Tailwind, então o seu projeto precisa escanear os arquivos da biblioteca.
+
+**Tailwind v4** — no seu CSS global:
+
+```css
+@import "tailwindcss";
+@import "@smdu-sp/pmsp-design-system/styles";
+@source "../node_modules/@smdu-sp/pmsp-design-system/dist";
+```
+
+**Tailwind v3** — no `tailwind.config`:
+
+```js
+content: [
+  "./app/**/*.{ts,tsx}",
+  "./components/**/*.{ts,tsx}",
+  "./node_modules/@smdu-sp/pmsp-design-system/dist/**/*.{js,mjs}",
+],
+```
+
+---
+
+## 5. Usar os componentes
+
+```tsx
+import { Button, Alert } from "@smdu-sp/pmsp-design-system";
+```
+
+Também é possível importar por módulo, o que reduz o tamanho do bundle:
+
+```tsx
+import { Input, Modal } from "@smdu-sp/pmsp-design-system/core";
+import { CipaHeader, CipaCard } from "@smdu-sp/pmsp-design-system/cipa";
+import { IntranetHeader } from "@smdu-sp/pmsp-design-system/intranet";
+import { CafTable } from "@smdu-sp/pmsp-design-system/sistema-caf";
+```
+
+---
+
+## Problemas comuns
+
+- **`E404 Not Found` em `registry.npmjs.org`**: o `.npmrc` com o registry `@smdu-sp` não foi encontrado. Confira o passo 2.
+- **`E401 Unauthorized`**: o token está ausente, expirado ou sem a permissão `read:packages`.
+
+---
+
+## Documentação Online
+
+Acesse o catálogo interativo de componentes diretamente no navegador (sem precisar clonar o repositório):
+
+- **Storybook Online**: [https://smdu-sp.github.io/pmsp-design-system/](https://smdu-sp.github.io/pmsp-design-system/)
